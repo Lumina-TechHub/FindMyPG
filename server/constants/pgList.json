@@ -1,82 +1,80 @@
 [
   {
-    "name": "Sunrise Boys PG",
-    "type": "boys",
-    "rent": 6500,
-    "distanceFromCollege": 0.8,
-    "tags": ["wifi", "ac", "washing_machine"],
-    "amenities": ["2 meals/day", "RO Water", "Common Room"],
-    "ownerName": "Ramesh Kumar",
-    "ownerPhone": "9876543210",
-    "location": {
-      "type": "Point",
-      "coordinates": [88.412345, 22.578901] 
-    },
-    "images": [
-      "https://example.com/pg/sunrise1.jpg",
-      "https://example.com/pg/sunrise2.jpg"
-    ],
-    "rating": 4.2,
-    "reviewsCount": 12
-  },
-  {
-    "name": "GreenView Girls PG",
-    "type": "girls",
-    "rent": 7200,
-    "distanceFromCollege": 1.5,
-    "tags": ["wifi", "washing_machine"],
-    "amenities": ["3 meals/day", "CCTV", "24x7 Security", "Laundry Service"],
-    "ownerName": "Meena Sharma",
-    "ownerPhone": "9123456780",
-    "location": {
-      "type": "Point",
-      "coordinates": [88.415678, 22.582345]
-    },
-    "images": [
-      "https://example.com/pg/greenview1.jpg",
-      "https://example.com/pg/greenview2.jpg"
-    ],
-    "rating": 4.5,
-    "reviewsCount": 18
-  },
-  {
-    "name": "BlueNest Co-Living",
-    "type": "mixed",
-    "rent": 8000,
-    "distanceFromCollege": 2.2,
-    "tags": ["wifi", "ac"],
-    "amenities": ["Breakfast + Dinner", "Gym Access", "Washing Machine", "Study Room"],
-    "ownerName": "Anil Singh",
-    "ownerPhone": "9001234567",
-    "location": {
-      "type": "Point",
-      "coordinates": [88.419876, 22.590123]
-    },
-    "images": [
-      "https://example.com/pg/bluenest1.jpg",
-      "https://example.com/pg/bluenest2.jpg"
-    ],
-    "rating": 3.9,
-    "reviewsCount": 7
-  },
-  {
-    "name": "Shanti Girls PG",
-    "type": "girls",
+    "name": "Green View Boys PG",
+    "gender": "Boys",
     "rent": 6000,
-    "distanceFromCollege": 0.5,
-    "tags": ["wifi"],
-    "amenities": ["2 meals/day", "RO Water", "Power Backup"],
-    "ownerName": "Suman Das",
-    "ownerPhone": "9812345678",
+    "distance": 1.2,
+    "facilities": ["WiFi", "AC", "Washing Machine", "CCTV"],
+    "food": "3 meals",
+    "ownerContact": "9876543210",
     "location": {
-      "type": "Point",
-      "coordinates": [88.410234, 22.575678]
+      "lat": 17.4421,
+      "lng": 78.3912
     },
-    "images": [
-      "https://example.com/pg/shanti1.jpg",
-      "https://example.com/pg/shanti2.jpg"
-    ],
-    "rating": 4.0,
-    "reviewsCount": 9
+    "rating": 5.0,
+    "reviews": [
+      {
+        "user": "Rohit Kumar",
+        "comment": "Affordable and close to college. Food is decent.",
+        "stars": 4
+      },
+      {
+        "user": "Arjun Singh",
+        "comment": "Great facilities but rent could be lower.",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "name": "Sunshine Girls PG",
+    "gender": "Girls",
+    "rent": 7000,
+    "distance": 0.8,
+    "facilities": ["WiFi", "Washing Machine", "Geyser", "24x7 Security"],
+    "food": "2 meals",
+    "ownerContact": "9123456780",
+    "location": {
+      "lat": 17.4433,
+      "lng": 78.3925
+    },
+    "rating": 4.5,
+    "reviews": [
+      {
+        "user": "Priya Sharma",
+        "comment": "Very safe and homely environment. Loved the food!",
+        "stars": 5
+      },
+      {
+        "user": "Neha Reddy",
+        "comment": "Good place but little congested.",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "name": "Comfort Stay Co-ed PG",
+    "gender": "Co-ed",
+    "rent": 5500,
+    "distance": 2.0,
+    "facilities": ["WiFi", "Common Kitchen", "AC", "Parking"],
+    "food": "No food",
+    "ownerContact": "9988776655",
+    "location": {
+      "lat": 17.445,
+      "lng": 78.389
+    },
+    "rating": 3.8,
+    "reviews": [
+      {
+        "user": "Kiran Patel",
+        "comment": "Budget friendly, but no food service is an issue.",
+        "stars": 3
+      },
+      {
+        "user": "Simran Kaur",
+        "comment": "Nice environment and friendly owners.",
+        "stars": 4
+      }
+    ]
   }
 ]
