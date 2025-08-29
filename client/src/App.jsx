@@ -1,13 +1,26 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
+import ForgotPassword from "./pages/ForgotPassword";
+import Dashboard from "./pages/Dashboard";
+import About from "./pages/About";
+import FindPG from "./pages/FindPG";
+import { getAuthUser } from "./utils/Storage";
 
-
-function App() {
-  
-
-  return (
-    <>
-      <h1 className="text-slate-700 text-2xl">Hello Guys!</h1>
-    </>
-  )
+function PrivateRoute({ children }) {
+  return getAuthUser() ? children : <Navigate to="/login" />;
 }
 
-export default App
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+      <Route path="/about" element={<PrivateRoute><About /></PrivateRoute>} />
+      <Route path="/find-pg" element={<PrivateRoute><FindPG /></PrivateRoute>} />
+    </Routes>
+  );
+}
