@@ -1,0 +1,108 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import TextInput from "../components/TextInput";
+import PasswordInput from "../components/PasswordInput";
+import { setAuthUser } from "../utils/Storage";
+
+export default function SignUp() {
+  const nav = useNavigate();
+  const [form, setForm] = useState({ username:"", email: "", password: "", confirm: "" });
+  const [error, setError] = useState("");
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (form.password !== form.confirm) return setError("Passwords do not match");
+    setAuthUser({ email: form.email });
+    nav("/dashboard");
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center px-4">
+      <div className="w-full max-w-md animate-fade-in">
+        {/* Logo and Header */}
+        <div className="text-center mb-8 animate-slide-down">
+          <div className="inline-block mb-4 animate-bounce">
+            <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto shadow-lg hover:scale-105 transition-transform duration-300">
+              <span className="text-2xl text-white font-bold">PG</span>
+            </div>
+          </div>
+          <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
+          <p className="text-gray-300">Join us to find your perfect accommodation</p>
+        </div>
+
+        {/* Form */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 animate-slide-up">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {error && (
+              <div className="bg-red-500/20 p-3 rounded-lg border border-red-500/30 text-red-200 text-sm animate-shake">
+                {error}
+              </div>
+            )}
+            
+            <div className="animate-fade-in-delay-1">
+              <TextInput 
+                label="Full Name" 
+                name="username" 
+                value={form.username} 
+                onChange={handleChange} 
+                required 
+              />
+            </div>
+
+            <div className="animate-fade-in-delay-2">
+              <TextInput 
+                label="Email Address" 
+                name="email" 
+                value={form.email} 
+                onChange={handleChange} 
+                required 
+              />
+            </div>
+
+            <div className="animate-fade-in-delay-3">
+              <PasswordInput 
+                label="Password" 
+                name="password" 
+                value={form.password} 
+                onChange={handleChange} 
+                required 
+              />
+            </div>
+
+            <div className="animate-fade-in-delay-4">
+              <PasswordInput 
+                label="Confirm Password" 
+                name="confirm" 
+                value={form.confirm} 
+                onChange={handleChange} 
+                required 
+              />
+            </div>
+
+            <button
+              className="w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 
+                         hover:from-blue-600 hover:to-purple-700 transition-all duration-300 
+                         shadow-lg hover:shadow-xl text-white hover:scale-105 transform animate-fade-in-delay-5"
+            >
+              Create Account
+            </button>
+
+            <p className="text-sm text-center text-gray-300 animate-fade-in-delay-6">
+              Already have an account?{" "}
+              <Link 
+                to="/login" 
+                className="text-blue-400 hover:text-blue-300 transition-colors font-medium"
+              >
+                Sign In
+              </Link>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
