@@ -24,6 +24,8 @@ const pgSchema = new mongoose.Schema(
          }, // later can connect to user model
         comment: { type: String },
         stars: { type: Number, min: 1, max: 5 },
+        date: { type: Date, default: Date.now },
+        likes: { type: Number, default: 0 },
       },
     ],
     image:{ type: String },
