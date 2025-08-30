@@ -6,19 +6,22 @@ import Navbar from "../components/Navbar";
 const pgData = [
   {
     id: 1,
-    name: "Student Haven PG",
-    location: "Near Delhi University",
-    rent: 8000,
-    distance: "0.5 km",
-    gender: "Boys",
+    name: "Aaradhya Girls PG",
+    location:"AL-264, Sector 2, Kolkata-700091",
+    rent: [8000,9000],
+    distance: "1.3 km from TMSL",
+    gender: "Girls",
     ac: true,
     rating: 4.5,
+    ownerContact: "9876543210",
     image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
     images: [
       "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ]
+    ],
+    amenities: ["Wi-Fi", "Laundry", "Food", "Security", "Parking"],
+    description: "A comfortable and safe accommodation perfect for students."
   },
   {
     id: 2,
@@ -79,7 +82,6 @@ export default function Dashboard() {
     gender: "",
     ac: ""
   });
-  const [selectedPG, setSelectedPG] = useState(null);
 
   const filteredPGs = pgData.filter(pg => {
     if (filters.rent && pg.rent > parseInt(filters.rent)) return false;
@@ -290,7 +292,7 @@ export default function Dashboard() {
                   </div>
                   
                   <button
-                    onClick={() => setSelectedPG(pg)}
+                    onClick={() => nav(`/pg/${pg.id}`)}
                     className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:scale-105 transform"
                   >
                     View Details
@@ -302,82 +304,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {/* PG Details Modal */}
-      {selectedPG && (
-        <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade-in"
-          onClick={() => setSelectedPG(null)}
-        >
-          <div
-            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-6">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="text-2xl font-bold text-gray-800">{selectedPG.name}</h3>
-                <button
-                  onClick={() => setSelectedPG(null)}
-                  className="text-gray-500 hover:text-gray-700 text-2xl"
-                >
-                  ×
-                </button>
-              </div>
-              
-              {/* Image Gallery */}
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {selectedPG.images.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${selectedPG.name} ${index + 1}`}
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                ))}
-              </div>
-              
-              {/* Details */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Location & Details</h4>
-                  <div className="space-y-2 text-gray-600">
-                    <p>📍 <strong>Location:</strong> {selectedPG.location}</p>
-                    <p>💰 <strong>Rent:</strong> ₹{selectedPG.rent.toLocaleString()}/month</p>
-                    <p>📏 <strong>Distance:</strong> {selectedPG.distance} from college</p>
-                    <p>🍽️ <strong>Food:</strong> {selectedPG.food}</p>
-                    <p>{selectedPG.ac ? '❄️' : '🌡️'} <strong>AC:</strong> {selectedPG.ac ? 'Available' : 'Not Available'}</p>
-                    <p>⭐ <strong>Rating:</strong> {selectedPG.rating}/5</p>
-                  </div>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Amenities</h4>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>✓ 24/7 Security</li>
-                    <li>✓ Wi-Fi Available</li>
-                    <li>✓ Laundry Service</li>
-                    <li>✓ Housekeeping</li>
-                    <li>✓ Parking Space</li>
-                    <li>✓ CCTV Surveillance</li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div className="mt-6 flex gap-4">
-                <button
-                  className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:scale-105 transform"
-                >
-                  Contact Owner
-                </button>
-                <button
-                  className="flex-1 border border-blue-500 text-blue-500 py-3 rounded-lg font-medium hover:bg-blue-50 transition-all duration-300 hover:scale-105 transform"
-                >
-                  Book Now
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+
     </div>
   );
 }

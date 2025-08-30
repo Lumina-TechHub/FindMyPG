@@ -17,6 +17,7 @@ export default function Navbar() {
     { name: "Home", path: "/dashboard", icon: "🏠" },
     { name: "About", path: "/about", icon: "ℹ️" },
     { name: "Find a PG", path: "/find-pg", icon: "🔍" },
+    { name: "Profile", path: "/profile", icon: "👤" },
   ];
 
   return (
@@ -73,7 +74,7 @@ export default function Navbar() {
       >
         {/* Header */}
         <div className="p-6 border-b border-white/20">
-          <h2 className="text-2xl font-bold text-white">PG Finder</h2>
+          <h2 className="text-2xl font-bold text-white">FindMyPg</h2>
           <p className="text-white/80 text-sm mt-1">Your perfect accommodation</p>
         </div>
 
