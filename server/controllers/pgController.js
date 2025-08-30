@@ -5,6 +5,7 @@ const { syncToJson } = require("../utils/syncPGs");
 const getAllPGs = async (req, res) => {
   try {
     const pgs = await Pg.find();
+
     res.json(pgs);
   } catch (err) {
     res.status(500).json({ error: "Server Error" });
@@ -17,6 +18,7 @@ const getPGById = async (req, res) => {
   try {
     const pg = await Pg.findById(req.params.id);
     if (!pg) return res.status(404).json({ error: "PG not found" });
+
     res.json(pg);
   } catch (err) {
     res.status(500).json({ error: "Server Error" });
