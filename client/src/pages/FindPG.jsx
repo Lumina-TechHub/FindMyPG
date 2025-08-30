@@ -11,7 +11,7 @@ export default function FindPG() {
     location: "",
     rent: "",
     distance: "",
-    gender: "",
+    type: "",
     ac: "",
     amenities: []
   });
@@ -41,7 +41,7 @@ export default function FindPG() {
     if (filters.location && !pg.location?.toLowerCase().includes(filters.location.toLowerCase())) return false;
     if (filters.rent && pg.rent > parseInt(filters.rent)) return false;
     if (filters.distance && pg.distance > parseFloat(filters.distance)) return false;
-    if (filters.gender && pg.gender !== filters.gender) return false;
+    if (filters.type && pg.type !== filters.type) return false;
     if (filters.ac) {
       const hasAC = pg.amenities?.includes("AC");
       if (filters.ac === "true" && !hasAC) return false;
@@ -163,13 +163,14 @@ export default function FindPG() {
                 <span>PG Type</span>
               </label>
               <select
-                value={filters.gender}
-                onChange={(e) => setFilters({...filters, gender: e.target.value})}
+                value={filters.type}
+                onChange={(e) => setFilters({...filters, type: e.target.value})}
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">Any</option>
                 <option value="Boys">Boys PG</option>
                 <option value="Girls">Girls PG</option>
+                <option value="Co-ed">Co-ed PG</option>
               </select>
             </div>
 
@@ -249,7 +250,7 @@ export default function FindPG() {
                 location: "",
                 rent: "",
                 distance: "",
-                gender: "",
+                type: "",
                 ac: "",
                 amenities: []
               })}
@@ -298,7 +299,7 @@ export default function FindPG() {
                       </div>
                       <div className="flex items-center">
                         <Users size={14} className="mr-1" />
-                        {pg.gender || "N/A"} PG
+                        {pg.type || "N/A"} PG
                       </div>
                       <div className="flex items-center">
                         {pg.amenities?.includes("AC") ? (
@@ -380,7 +381,7 @@ export default function FindPG() {
                         </div>
                         <div className="flex items-center">
                           <Users size={14} className="mr-1" />
-                          {pg.gender || "N/A"} PG
+                          {pg.type || "N/A"} PG
                         </div>
                         <div className="flex items-center">
                           {pg.amenities?.includes("AC") ? (
@@ -480,7 +481,7 @@ export default function FindPG() {
                     </p>
                     <p className="flex items-center">
                       <Users size={16} className="mr-2" />
-                      <strong>PG Type:</strong> {selectedPG.gender || "N/A"}
+                      <strong>PG Type:</strong> {selectedPG.type || "N/A"}
                     </p>
                     <p className="flex items-center">
                       {selectedPG.amenities?.includes("AC") ? (
