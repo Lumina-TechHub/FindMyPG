@@ -2,28 +2,58 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import TextInput from "../components/TextInput";
 import PasswordInput from "../components/PasswordInput";
-import {
-  setAuthUser,
-  setRememberedEmail,
-  getRememberedEmail,
-} from "../utils/Storage";
+import { toast } from "react-toastify";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function Login() {
   const nav = useNavigate();
+  const { login, setRememberedEmail, getRememberedEmail } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setEmail(getRememberedEmail());
   }, []);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (remember) setRememberedEmail(email);
-    else setRememberedEmail("");
-    setAuthUser({ email });
-    nav("/dashboard");
+    setLoading(true);
+    setError("");
+
+    try {
+      // Handle remember email functionality
+      if (remember) {
+        setRememberedEmail(email);
+      } else {
+        setRememberedEmail(null);
+      }
+
+      // Always post email and password to backend
+      const response = await fetch("http://localhost:8000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+        credentials: "include"
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Login failed");
+      }
+
+      const userData = await response.json();
+      login(userData);
+      toast.success("Login successful!");
+      nav("/dashboard");
+    } catch (err) {
+      setError(err.message || "An error occurred during login");
+      toast.error(err.message || "An error occurred during login");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -61,8 +91,15 @@ export default function Login() {
               />
             </div>
 
+            {/* Error Message */}
+            {error && (
+              <div className="p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm animate-fade-in-delay-3">
+                {error}
+              </div>
+            )}
+
             {/* Remember Me + Forgot */}
-            <div className="flex items-center justify-between text-sm animate-fade-in-delay-3">
+            <div className="flex items-center justify-between text-sm animate-fade-in-delay-4">
               <label className="flex gap-2 items-center text-gray-300">
                 <input
                   type="checkbox"
@@ -83,11 +120,13 @@ export default function Login() {
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 
+              disabled={loading}
+              className={`w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 
                          hover:from-blue-600 hover:to-purple-700 transition-all duration-300 
-                         shadow-lg hover:shadow-xl text-white hover:scale-105 transform animate-fade-in-delay-4"
+                         shadow-lg hover:shadow-xl text-white hover:scale-105 transform animate-fade-in-delay-4
+                         ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
-              Sign In
+              {loading ? 'Signing In...' : 'Sign In'}
             </button>
 
             {/* Sign Up link */}

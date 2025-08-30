@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
@@ -5,10 +6,30 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
 import About from "./pages/About";
 import FindPG from "./pages/FindPG";
-import { getAuthUser } from "./utils/Storage";
+import { useAuth } from "./contexts/AuthContext";
 
 function PrivateRoute({ children }) {
-  return getAuthUser() ? children : <Navigate to="/login" />;
+  const { isAuthenticated, loading } = useAuth();
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isAuth, setIsAuth] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const authenticated = await isAuthenticated();
+      setIsAuth(authenticated);
+      setAuthChecked(true);
+    };
+    
+    if (!loading) {
+      checkAuth();
+    }
+  }, [isAuthenticated, loading]);
+
+  if (loading || !authChecked) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+  
+  return isAuth ? children : <Navigate to="/login" />;
 }
 
 export default function App() {

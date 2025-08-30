@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getAuthUser } from "../utils/Storage";
+import { useAuth } from "../contexts/AuthContext";
 import Navbar from "../components/Navbar";
 
 const pgData = [
@@ -72,7 +72,7 @@ const pgData = [
 
 export default function Dashboard() {
   const nav = useNavigate();
-  const user = getAuthUser();
+  const { user } = useAuth();
   const [filters, setFilters] = useState({
     rent: "",
     distance: "",
@@ -119,7 +119,7 @@ export default function Dashboard() {
         {/* Welcome Section */}
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-3xl font-bold text-gray-800 mb-4">
-            Welcome back, {user?.email?.split('@')[0]}!
+            Welcome back, {user?.user.name.split(" ")[0]}!
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             We're here to help you find the perfect accommodation that fits your budget and lifestyle.
