@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { getAuthUser } from "../utils/Storage";
+//import { getAuthUser } from "../utils/Storage";
 import Navbar from "../components/Navbar";
 
 export default function Profile() {

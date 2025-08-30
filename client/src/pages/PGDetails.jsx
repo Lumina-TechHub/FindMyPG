@@ -4,13 +4,12 @@ import Navbar from "../components/Navbar";
 
 // Mock data for PG accommodations (same as FindPG.js)
 const pgData = [
-  {
-    id: 1,
-    name: "Aaradhya Girls PG",
-    location:"AL-264, Sector 2, Kolkata-700091",
-    rent: [8000,9000],
-    distance: "1.3 km from TMSL",
-    gender: "Girls",
+  { id: 1,
+    name: "Student Haven PG",
+    location: "Near Delhi University",
+    rent: 8000,
+    distance: "0.5 km",
+    gender: "Boys",
     ac: true,
     rating: 4.5,
     ownerContact: "9876543210",
