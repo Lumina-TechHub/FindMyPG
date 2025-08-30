@@ -1,80 +1,92 @@
 [
   {
-    "name": "Green View Boys PG",
-    "gender": "Boys",
+    "name": "Sunrise Boys PG",
+    "type": "Boys",
+    "address": "Near College Gate 1, Main Road, City Center",
     "rent": 6000,
-    "distance": 1.2,
-    "facilities": ["WiFi", "AC", "Washing Machine", "CCTV"],
-    "food": "3 meals",
-    "ownerContact": "9876543210",
-    "location": {
-      "lat": 17.4421,
-      "lng": 78.3912
-    },
-    "rating": 5.0,
-    "reviews": [
-      {
-        "user": "Rohit Kumar",
-        "comment": "Affordable and close to college. Food is decent.",
-        "stars": 4
-      },
-      {
-        "user": "Arjun Singh",
-        "comment": "Great facilities but rent could be lower.",
-        "stars": 5
-      }
-    ]
+    "dist": 0.5,
+    "amenities": [ "AC", "Food", "Security", "Laundry", "Study Room"],
+    "foodDetails": "Veg & Non-Veg meals, 3 times a day (Breakfast, Lunch, Dinner)",
+    "location": "City Center",
+    "rating": 4.2,
+    "image":"https://placehold.co/400x300/blue/white?text=Sunrise+PG",
+      "images": [
+      "https://placehold.co/400x300/blue/white?text=Sunrise+PG+1",
+      "https://placehold.co/400x300/blue/white?text=Sunrise+PG+2"
+    ],
+    "description": "Affordable PG near the college with all basic facilities.",
+    "ownerContact": "9876543210"
   },
   {
-    "name": "Sunshine Girls PG",
-    "gender": "Girls",
-    "rent": 7000,
-    "distance": 0.8,
-    "facilities": ["WiFi", "Washing Machine", "Geyser", "24x7 Security"],
-    "food": "2 meals",
-    "ownerContact": "9123456780",
-    "location": {
-      "lat": 17.4433,
-      "lng": 78.3925
-    },
-    "rating": 4.5,
-    "reviews": [
-      {
-        "user": "Priya Sharma",
-        "comment": "Very safe and homely environment. Loved the food!",
-        "stars": 5
-      },
-      {
-        "user": "Neha Reddy",
-        "comment": "Good place but little congested.",
-        "stars": 4
-      }
-    ]
-  },
-  {
-    "name": "Comfort Stay Co-ed PG",
-    "gender": "Co-ed",
+    "name": "Green Nest Girls PG",
+    "type": "Girls",
+    "address": "Opposite Metro Station, Lane 3, Market Area",
     "rent": 5500,
-    "distance": 2.0,
-    "facilities": ["WiFi", "Common Kitchen", "AC", "Parking"],
-    "food": "No food",
-    "ownerContact": "9988776655",
-    "location": {
-      "lat": 17.445,
-      "lng": 78.389
-    },
+    "dist": 1.2,
+    "amenities": ["WiFi", "Food", "Security", "Laundry", "Study Room"],
+    "foodDetails": "Pure vegetarian, healthy meals served thrice daily",
+    "location": "Market Area",
+    "rating": 4.5,
+    "image":"https://placehold.co/400x300/pink/white?text=Green+Nest+PG",
+      "images": [
+      "https://placehold.co/400x300/pink/white?text=Green+Nest+1",
+      "https://placehold.co/400x300/pink/white?text=Green+Nest+2"
+    ],
+    "description": "Safe PG for girls with CCTV security and 3 meals a day.",
+    "ownerContact": "9123456780"
+  },
+  {
+    "name": "Comfort Stay PG",
+    "type": "Boys",
+    "address": "Lane 5, Behind Bus Stand",
+    "rent": 5000,
+    "dist": 2.0,
+    "amenities": ["WiFi", "Food", "Laundry", "Study Room"],
+    "foodDetails": "Home-style veg & non-veg meals, twice daily",
+    "location": "Bus Stand Area",
     "rating": 3.8,
-    "reviews": [
-      {
-        "user": "Kiran Patel",
-        "comment": "Budget friendly, but no food service is an issue.",
-        "stars": 3
-      },
-      {
-        "user": "Simran Kaur",
-        "comment": "Nice environment and friendly owners.",
-        "stars": 4
-      }
-    ]
+    "image":"https://placehold.co/400x300/green/white?text=Comfort+Stay+PG",
+    "images": [
+      "https://placehold.co/400x300/green/white?text=Comfort+Stay+1",
+      "https://placehold.co/400x300/green/white?text=Comfort+Stay+2"
+    ],
+    "description": "Budget-friendly PG with essential amenities.",
+    "ownerContact": "9812345670"
+  },
+  {
+    "name": "Lotus Premium Girls PG",
+    "type": "Girls",
+    "address": "Near College Gate 2, Lotus Street",
+    "rent": 7000,
+    "dist": 0.6,
+    "amenities": ["WiFi", "AC", "Food", "Security", "Laundry", "Study Room"],
+    "foodDetails": "Premium vegetarian meals with weekly specials",
+    "location": "Lotus Street",
+    "rating": 4.7,
+    "image":"https://placehold.co/400x300/purple/white?text=Lotus+PG",
+    "images": [
+      "https://placehold.co/400x300/purple/white?text=Lotus+PG+1",
+      "https://placehold.co/400x300/purple/white?text=Lotus+PG+2"
+    ],
+    "description": "Premium girls PG with AC rooms and healthy meals.",
+    "ownerContact": "9321456789"
+  },
+  {
+    "name": "Cred Elite PG",
+    "type": "Cred",
+    "address": "Sector 15, Near IT Park",
+    "rent": 9000,
+    "dist": 3.5,
+    "amenities": ["WiFi", "AC", "Food", "Security", "Laundry", "Study Room"],
+    "foodDetails": "Luxury dining experience with multi-cuisine veg & non-veg options",
+    "location": "IT Park Area",
+    "rating": 4.9,
+    "image":"https://placehold.co/400x300/gold/black?text=Cred+PG",
+    "images": [
+      "https://placehold.co/400x300/gold/black?text=Cred+PG+1",
+      "https://placehold.co/400x300/gold/black?text=Cred+PG+2"
+    ],
+    "description": "Elite PG with luxury stay and top-class amenities.",
+    "ownerContact": "9001234567"
   }
 ]

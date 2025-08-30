@@ -1,126 +1,12 @@
-import { useState } from "react";
-import Navbar from "../components/Navbar";
 
-// Mock data for PG accommodations
-const pgData = [
-  {
-    id: 1,
-    name: "Student Haven PG",
-    location: "Near Delhi University",
-    rent: 8000,
-    distance: "0.5 km",
-    gender: "Boys",
-    ac: true,
-    rating: 4.5,
-    ownerContact: "9876543210",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Laundry", "Food", "Security", "Parking"],
-    description: "A comfortable and safe accommodation perfect for students."
-  },
-  {
-    id: 2,
-    name: "Comfort Zone Hostel",
-    location: "Near Jamia Millia",
-    rent: 12000,
-    distance: "1.2 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.2,
-    ownerContact: "9123456780",
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Gym"],
-    description: "Premium accommodation with modern amenities and facilities."
-  },
-  {
-    id: 3,
-    name: "Green Valley PG",
-    location: "Near JNU",
-    rent: 6500,
-    distance: "0.8 km",
-    gender: "Boys",
-    ac: false,
-    rating: 4.0,
-    ownerContact: "9812345670",
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Food", "Security", "Garden"],
-    description: "Eco-friendly accommodation with a peaceful environment."
-  },
-  {
-    id: 4,
-    name: "Premium Student Living",
-    location: "Near IIT Delhi",
-    rent: 15000,
-    distance: "1.5 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.8,
-    ownerContact: "9000012345",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Gym", "Study Room"],
-    description: "Luxury accommodation with premium facilities and services."
-  },
-  {
-    id: 5,
-    name: "Budget Friendly PG",
-    location: "Near DU North Campus",
-    rent: 5000,
-    distance: "0.3 km",
-    gender: "Boys",
-    ac: false,
-    rating: 3.8,
-    ownerContact: "9090909090",
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Security", "Basic Amenities"],
-    description: "Affordable accommodation for budget-conscious students."
-  },
-  {
-    id: 6,
-    name: "Modern Student Hub",
-    location: "Near DTU",
-    rent: 11000,
-    distance: "1.0 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.3,
-    ownerContact: "8080808080",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Recreation Room"],
-    description: "Modern accommodation with contemporary design and facilities."
-  }
-];
+import { useState, useEffect } from "react";
+import Navbar from "../components/Navbar";
+import { Loader2, MapPin, Users, Snowflake, Thermometer, Wifi, Coffee, ShieldCheck, Dumbbell, Car, Droplet, BookOpen, Phone, Star, IndianRupee, Ruler, Building2 } from "lucide-react";
 
 export default function FindPG() {
-  const [data, setData] = useState(pgData);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
     location: "",
     rent: "",
@@ -132,15 +18,38 @@ export default function FindPG() {
   const [selectedPG, setSelectedPG] = useState(null);
   const [viewMode, setViewMode] = useState("grid"); // grid or list
 
+  useEffect(() => {
+    const fetchPGs = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch("http://localhost:8000/api/pgs");
+        if (!response.ok) throw new Error("Failed to fetch PG data");
+        const pgList = await response.json();
+        console.log(pgList);
+        setData(pgList);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPGs();
+  }, []);
+
   const filteredPGs = data.filter(pg => {
-    if (filters.location && !pg.location.toLowerCase().includes(filters.location.toLowerCase())) return false;
+    if (filters.location && !pg.location?.toLowerCase().includes(filters.location.toLowerCase())) return false;
     if (filters.rent && pg.rent > parseInt(filters.rent)) return false;
-    if (filters.distance && parseFloat(pg.distance) > parseFloat(filters.distance)) return false;
+    if (filters.distance && pg.distance > parseFloat(filters.distance)) return false;
     if (filters.gender && pg.gender !== filters.gender) return false;
-    if (filters.ac && pg.ac !== (filters.ac === "true")) return false;
+    if (filters.ac) {
+      const hasAC = pg.amenities?.includes("AC");
+      if (filters.ac === "true" && !hasAC) return false;
+      if (filters.ac === "false" && hasAC) return false;
+    }
     if (filters.amenities.length > 0) {
-      const hasAllAmenities = filters.amenities.every(amenity => 
-        pg.amenities.includes(amenity)
+      const hasAllAmenities = filters.amenities.every(amenity =>
+        pg.amenities?.includes(amenity)
       );
       if (!hasAllAmenities) return false;
     }
@@ -156,10 +65,26 @@ export default function FindPG() {
     }));
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="animate-spin" size={48} />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-600">
+        Error: {error}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      
+
       {/* Hero Section */}
       <div className="relative h-64 bg-gradient-to-r from-blue-600 to-purple-700 overflow-hidden animate-fade-in">
         <div className="absolute inset-0 bg-black/20"></div>
@@ -179,10 +104,13 @@ export default function FindPG() {
         {/* Filters Section */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-8 animate-slide-up">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Search & Filters</h2>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <MapPin size={16} />
+                <span>Location</span>
+              </label>
               <input
                 type="text"
                 placeholder="Enter location or college name"
@@ -191,9 +119,12 @@ export default function FindPG() {
                 className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Max Rent</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <IndianRupee size={16} />
+                <span>Max Rent</span>
+              </label>
               <select
                 value={filters.rent}
                 onChange={(e) => setFilters({...filters, rent: e.target.value})}
@@ -206,9 +137,12 @@ export default function FindPG() {
                 <option value="15000">₹15,000</option>
               </select>
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Max Distance</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <Ruler size={16} />
+                <span>Max Distance (km)</span>
+              </label>
               <select
                 value={filters.distance}
                 onChange={(e) => setFilters({...filters, distance: e.target.value})}
@@ -222,9 +156,12 @@ export default function FindPG() {
                 <option value=" ">more than 2.0 km</option>
               </select>
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">PG Type</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <Users size={16} />
+                <span>PG Type</span>
+              </label>
               <select
                 value={filters.gender}
                 onChange={(e) => setFilters({...filters, gender: e.target.value})}
@@ -235,9 +172,12 @@ export default function FindPG() {
                 <option value="Girls">Girls PG</option>
               </select>
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">AC</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <Snowflake size={16} />
+                <span>AC</span>
+              </label>
               <select
                 value={filters.ac}
                 onChange={(e) => setFilters({...filters, ac: e.target.value})}
@@ -248,9 +188,12 @@ export default function FindPG() {
                 <option value="false">Non-AC</option>
               </select>
             </div>
-            
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">View Mode</label>
+              <label className=" text-sm font-medium text-gray-700 mb-2 flex items-center space-x-2">
+                <Coffee size={16} />
+                <span>View Mode</span>
+              </label>
               <div className="flex space-x-2">
                 <button
                   onClick={() => setViewMode("grid")}
@@ -278,9 +221,9 @@ export default function FindPG() {
 
           {/* Amenities Filter */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-3">Amenities</label>
+            <label className=" text-sm font-medium text-gray-700 mb-3">Amenities</label>
             <div className="flex flex-wrap gap-3">
-              {["Wi-Fi", "AC", "Food", "Security", "Gym", "Parking", "Laundry", "Study Room"].map((amenity) => (
+              {["WiFi", "AC", "Food", "Security", "Gym", "Parking", "Laundry", "Study Room"].map((amenity) => (
                 <label key={amenity} className="flex items-center space-x-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -321,40 +264,68 @@ export default function FindPG() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredPGs.map((pg, index) => (
                 <div
-                  key={pg.id}
+                  key={pg._id}
                   className="bg-white rounded-xl shadow-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 animate-fade-in"
                   style={{animationDelay: `${index * 0.1}s`}}
                 >
                   <div className="relative h-48">
                     <img 
-                      src={pg.image} 
+                      src={pg.image || "https://via.placeholder.com/400x300?text=No+Image"} 
                       alt={pg.name}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-3 right-3 bg-white px-2 py-1 rounded-full text-sm font-semibold text-gray-800">
-                      ⭐ {pg.rating}
+                    <div className="absolute top-3 right-3 bg-white px-2 py-1 rounded-full text-sm font-semibold text-gray-800 flex items-center">
+                      <Star size={14} className="mr-1" />
+                      {pg.rating?.toFixed(1) || "N/A"}
                     </div>
                   </div>
                   
                   <div className="p-6">
                     <h4 className="font-semibold text-gray-800 mb-2">{pg.name}</h4>
-                    <p className="text-gray-600 text-sm mb-3">📍 {pg.location}</p>
+                    <p className="text-gray-600 text-sm mb-3 flex items-center">
+                      <MapPin size={14} className="mr-1" />
+                      {pg.location || "Location not specified"}
+                    </p>
                     
                     <div className="grid grid-cols-2 gap-2 text-sm text-gray-600 mb-4">
-                      <div>💰 ₹{pg.rent.toLocaleString()}</div>
-                      <div>📏 {pg.distance}</div>
-                      <div>🚻 {pg.gender} PG</div>
-                      <div>{pg.ac ? '❄️ AC' : '🌡️ Non-AC'}</div>
+                      <div className="flex items-center">
+                        <IndianRupee size={14} className="mr-1" />
+                        {pg.rent?.toLocaleString() || "N/A"}
+                      </div>
+                      <div className="flex items-center">
+                        <Ruler size={14} className="mr-1" />
+                        {pg.distance ? `${pg.distance} km` : "N/A"}
+                      </div>
+                      <div className="flex items-center">
+                        <Users size={14} className="mr-1" />
+                        {pg.gender || "N/A"} PG
+                      </div>
+                      <div className="flex items-center">
+                        {pg.amenities?.includes("AC") ? (
+                          <>
+                            <Snowflake size={14} className="mr-1" />
+                            AC
+                          </>
+                        ) : (
+                          <>
+                            <Thermometer size={14} className="mr-1" />
+                            Non-AC
+                          </>
+                        )}
+                      </div>
                     </div>
-                    <div className="text-sm text-gray-600 mb-2">📞 Owner: {pg.ownerContact}</div>
+                    <div className="text-sm text-gray-600 mb-2 flex items-center">
+                      <Phone size={14} className="mr-1" />
+                      Owner: {pg.ownerContact || "N/A"}
+                    </div>
                     
                     <div className="flex flex-wrap gap-1 mb-4">
-                      {pg.amenities.slice(0, 3).map((amenity) => (
-                        <span key={amenity} className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
-                          {amenity}
+                      {pg.amenities?.slice(0, 3).map((facility) => (
+                        <span key={facility} className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
+                          {facility}
                         </span>
                       ))}
-                      {pg.amenities.length > 3 && (
+                      {pg.amenities?.length > 3 && (
                         <span className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">
                           +{pg.amenities.length - 3} more
                         </span>
@@ -375,37 +346,65 @@ export default function FindPG() {
             <div className="space-y-4">
               {filteredPGs.map((pg, index) => (
                 <div
-                  key={pg.id}
+                  key={pg._id}
                   className="bg-white rounded-xl shadow-lg p-6 hover:transform hover:scale-105 transition-all duration-300 animate-fade-in"
                   style={{animationDelay: `${index * 0.1}s`}}
                 >
                   <div className="flex gap-6">
                     <img 
-                      src={pg.image} 
+                      src={pg.image || "https://via.placeholder.com/400x300?text=No+Image"} 
                       alt={pg.name}
                       className="w-32 h-24 object-cover rounded-lg"
                     />
                     <div className="flex-1">
                       <div className="flex justify-between items-start mb-2">
                         <h4 className="font-semibold text-gray-800">{pg.name}</h4>
-                        <div className="bg-white px-2 py-1 rounded-full text-sm font-semibold text-gray-800 border">
-                          ⭐ {pg.rating}
+                        <div className="bg-white px-2 py-1 rounded-full text-sm font-semibold text-gray-800 border flex items-center">
+                          <Star size={14} className="mr-1" />
+                          {pg.rating?.toFixed(1) || "N/A"}
                         </div>
                       </div>
-                      <p className="text-gray-600 text-sm mb-3">📍 {pg.location}</p>
+                      <p className="text-gray-600 text-sm mb-3 flex items-center">
+                        <MapPin size={14} className="mr-1" />
+                        {pg.location || "Location not specified"}
+                      </p>
                       
                       <div className="grid grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
-                        <div>💰 ₹{pg.rent.toLocaleString()}</div>
-                        <div>📏 {pg.distance}</div>
-                        <div>🚻 {pg.gender} PG</div>
-                        <div>{pg.ac ? '❄️ AC' : '🌡️ Non-AC'}</div>
+                        <div className="flex items-center">
+                          <IndianRupee size={14} className="mr-1" />
+                          ₹{pg.rent?.toLocaleString() || "N/A"}
+                        </div>
+                        <div className="flex items-center">
+                          <Ruler size={14} className="mr-1" />
+                          {pg.distance ? `${pg.distance} km` : "N/A"}
+                        </div>
+                        <div className="flex items-center">
+                          <Users size={14} className="mr-1" />
+                          {pg.gender || "N/A"} PG
+                        </div>
+                        <div className="flex items-center">
+                          {pg.amenities?.includes("AC") ? (
+                            <>
+                              <Snowflake size={14} className="mr-1" />
+                              AC
+                            </>
+                          ) : (
+                            <>
+                              <Thermometer size={14} className="mr-1" />
+                              Non-AC
+                            </>
+                          )}
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600">📞 Owner: {pg.ownerContact}</div>
+                      <div className="text-sm text-gray-600 flex items-center">
+                        <Phone size={14} className="mr-1" />
+                        Owner: {pg.ownerContact || "N/A"}
+                      </div>
                       
                       <div className="flex flex-wrap gap-1 mb-4">
-                        {pg.amenities.map((amenity) => (
-                          <span key={amenity} className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
-                            {amenity}
+                        {pg.amenities?.map((facility) => (
+                          <span key={facility} className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
+                            {facility}
                           </span>
                         ))}
                       </div>
@@ -448,14 +447,18 @@ export default function FindPG() {
               
               {/* Image Gallery */}
               <div className="grid grid-cols-3 gap-4 mb-6">
-                {selectedPG.images.map((image, index) => (
+                {selectedPG.images?.map((image, index) => (
                   <img
                     key={index}
                     src={image}
                     alt={`${selectedPG.name} ${index + 1}`}
                     className="w-full h-32 object-cover rounded-lg"
                   />
-                ))}
+                )) || (
+                  <div className="col-span-3 flex items-center justify-center h-32 bg-gray-100 rounded-lg">
+                    <Building2 size={32} className="text-gray-400" />
+                  </div>
+                )}
               </div>
               
               {/* Details */}
@@ -463,31 +466,55 @@ export default function FindPG() {
                 <div>
                   <h4 className="font-semibold text-gray-800 mb-3">Location & Details</h4>
                   <div className="space-y-2 text-gray-600">
-                    <p>📍 <strong>Location:</strong> {selectedPG.location}</p>
-                    <p>💰 <strong>Rent:</strong> ₹{selectedPG.rent.toLocaleString()}/month</p>
-                    <p>📏 <strong>Distance:</strong> {selectedPG.distance} from college</p>
-                    <p>🚻 <strong>PG Type:</strong> {selectedPG.gender}</p>
-                    <p>{selectedPG.ac ? '❄️' : '🌡️'} <strong>AC:</strong> {selectedPG.ac ? 'Available' : 'Not Available'}</p>
-                    <p>⭐ <strong>Rating:</strong> {selectedPG.rating}/5</p>
+                    <p className="flex items-center">
+                      <MapPin size={16} className="mr-2" />
+                      <strong>Location:</strong> {selectedPG.location || "Not specified"}
+                    </p>
+                    <p className="flex items-center">
+                      <IndianRupee size={16} className="mr-2" />
+                      <strong>Rent:</strong> ₹{selectedPG.rent?.toLocaleString() || "N/A"}/month
+                    </p>
+                    <p className="flex items-center">
+                      <Ruler size={16} className="mr-2" />
+                      <strong>Distance:</strong> {selectedPG.distance ? `${selectedPG.distance} km` : "N/A"} from college
+                    </p>
+                    <p className="flex items-center">
+                      <Users size={16} className="mr-2" />
+                      <strong>PG Type:</strong> {selectedPG.gender || "N/A"}
+                    </p>
+                    <p className="flex items-center">
+                      {selectedPG.amenities?.includes("AC") ? (
+                        <Snowflake size={16} className="mr-2" />
+                      ) : (
+                        <Thermometer size={16} className="mr-2" />
+                      )}
+                      <strong>AC:</strong> {selectedPG.amenities?.includes("AC") ? 'Available' : 'Not Available'}
+                    </p>
+                    <p className="flex items-center">
+                      <Star size={16} className="mr-2" />
+                      <strong>Rating:</strong> {selectedPG.rating?.toFixed(1) || "N/A"}/5
+                    </p>
                   </div>
                 </div>
                 
                 <div>
                   <h4 className="font-semibold text-gray-800 mb-3">Amenities</h4>
                   <div className="grid grid-cols-2 gap-2">
-                    {selectedPG.amenities.map((amenity) => (
-                      <div key={amenity} className="flex items-center space-x-2">
+                    {selectedPG.amenities?.length!=0 && selectedPG.amenities.map((facility) => (
+                      <div key={facility} className="flex items-center space-x-2">
                         <span className="text-green-500">✓</span>
-                        <span className="text-gray-600">{amenity}</span>
+                        <span className="text-gray-600">{facility}</span>
                       </div>
-                    ))}
+                    )) || (
+                      <div className="col-span-2 text-gray-500">No amenities listed</div>
+                    )}
                   </div>
                 </div>
               </div>
               
               <div className="mt-6">
-                <h4 className="font-semibold text-gray-800 mb-3">Description</h4>
-                <p className="text-gray-600">{selectedPG.description}</p>
+                <h4 className="font-semibold text-gray-800 mb-3">Food</h4>
+                <p className="text-gray-600">{selectedPG.foodDetails || "Food details not specified"}</p>
               </div>
               
               <div className="mt-6">
@@ -495,20 +522,20 @@ export default function FindPG() {
                 <div className="flex gap-3 items-center">
                   <input
                     type="tel"
-                    value={selectedPG.ownerContact}
-                    onChange={(e) => {
-                      const newContact = e.target.value;
-                      setSelectedPG({...selectedPG, ownerContact: newContact});
-                    }}
-                    className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={selectedPG.ownerContact || ""}
+                    readOnly
+                    className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50"
                   />
                   <button
                     onClick={() => {
-                      setData(prev => prev.map(item => item.id === selectedPG.id ? {...item, ownerContact: selectedPG.ownerContact} : item));
+                      if (selectedPG.ownerContact) {
+                        window.open(`tel:${selectedPG.ownerContact}`);
+                      }
                     }}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center"
                   >
-                    Update
+                    <Phone size={16} className="mr-2" />
+                    Call
                   </button>
                 </div>
               </div>
