@@ -2,22 +2,67 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import TextInput from "../components/TextInput";
 import PasswordInput from "../components/PasswordInput";
-import { setAuthUser } from "../utils/Storage";
+import { toast } from "react-toastify";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function SignUp() {
   const nav = useNavigate();
-  const [form, setForm] = useState({ username:"", email: "", password: "", confirm: "" });
+  const { login, setRememberedEmail } = useAuth();
+  const [form, setForm] = useState({ name:"", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [remember, setRemember] = useState(false);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (form.password !== form.confirm) return setError("Passwords do not match");
-    setAuthUser({ email: form.email });
-    nav("/dashboard");
+    setLoading(true);
+    setError("");
+
+    if (form.password !== form.confirm) {
+      setError("Passwords do not match");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // Handle remember email functionality
+      if (remember) {
+        setRememberedEmail(form.email);
+      } else {
+        setRememberedEmail(null);
+      }
+
+      // Call backend signup endpoint
+      const response = await fetch("http://localhost:8000/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password
+        }),
+        credentials: "include"
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Signup failed");
+      }
+
+      const userData = await response.json();
+      login(userData);
+      toast.success("Account created successfully!");
+      nav("/dashboard");
+    } catch (err) {
+      setError(err.message || "An error occurred during signup");
+      toast.error(err.message || "An error occurred during signup");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -46,8 +91,8 @@ export default function SignUp() {
             <div className="animate-fade-in-delay-1">
               <TextInput 
                 label="Full Name" 
-                name="username" 
-                value={form.username} 
+                name="name" 
+                value={form.name} 
                 onChange={handleChange} 
                 required 
               />
@@ -83,12 +128,28 @@ export default function SignUp() {
               />
             </div>
 
+            {/* Remember Me */}
+            <div className="flex items-center text-sm animate-fade-in-delay-5">
+              <label className="flex gap-2 items-center text-gray-300">
+                <input
+                  type="checkbox"
+                  checked={remember}
+                  onChange={(e) => setRemember(e.target.checked)}
+                  className="accent-blue-500 rounded"
+                />
+                Remember my email
+              </label>
+            </div>
+
             <button
-              className="w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 
+              type="submit"
+              disabled={loading}
+              className={`w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-blue-500 to-purple-600 
                          hover:from-blue-600 hover:to-purple-700 transition-all duration-300 
-                         shadow-lg hover:shadow-xl text-white hover:scale-105 transform animate-fade-in-delay-5"
+                         shadow-lg hover:shadow-xl text-white hover:scale-105 transform animate-fade-in-delay-6
+                         ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
-              Create Account
+              {loading ? 'Creating Account...' : 'Create Account'}
             </button>
 
             <p className="text-sm text-center text-gray-300 animate-fade-in-delay-6">
