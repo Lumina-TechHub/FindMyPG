@@ -8,6 +8,7 @@ import About from "./pages/About";
 import FindPG from "./pages/FindPG";
 import PGDetails from "./pages/PGDetails";
 import Profile from "./pages/Profile";
+import Contact from "./pages/Contact";
 import { useAuth } from "./contexts/AuthContext";
 
 function PrivateRoute({ children }) {
@@ -46,6 +47,7 @@ export default function App() {
       <Route path="/find-pg" element={<PrivateRoute><FindPG /></PrivateRoute>} />
       <Route path="/pg/:id" element={<PrivateRoute><PGDetails /></PrivateRoute>} />
       <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
+      <Route path="/contact" element={<PrivateRoute><Contact /></PrivateRoute>} />
     </Routes>
   );
 }

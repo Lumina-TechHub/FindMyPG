@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { clearAuthUser } from "../utils/Storage";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
@@ -13,11 +15,17 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
+  function handleLogout() {
+    clearAuthUser();
+    navigate("/login");
+  }
+
   const navItems = [
     { name: "Home", path: "/dashboard", icon: "🏠" },
     { name: "About", path: "/about", icon: "ℹ️" },
     { name: "Find a PG", path: "/find-pg", icon: "🔍" },
     { name: "Profile", path: "/profile", icon: "👤" },
+    { name: "Contact", path: "/contact", icon: "✉️" },
   ];
 
   return (
@@ -100,6 +108,16 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
+            {/* Logout Button */}
+            <li>
+              <button
+                onClick={handleLogout}
+                className="flex items-center space-x-4 p-4 rounded-xl transition-all duration-300 ease-in-out transform hover:scale-105 text-white/90 hover:bg-red-600 hover:text-white w-full"
+              >
+                <span className="text-2xl">🚪</span>
+                <span className="font-medium text-lg">Logout</span>
+              </button>
+            </li>
           </ul>
         </nav>
 
