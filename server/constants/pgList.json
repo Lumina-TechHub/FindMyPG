@@ -12,9 +12,11 @@
       "Laundry",
       "Study Room"
     ],
-    "createdAt": "2025-08-30T07:21:44.407Z",
+    "createdAt": "2025-08-31T15:33:47.228Z",
     "description": "Affordable PG near the college with all basic facilities.",
+    "distance": 0.5,
     "foodDetails": "Veg & Non-Veg meals, 3 times a day (Breakfast, Lunch, Dinner)",
+    "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
     "images": [
       "https://placehold.co/400x300/blue/white?text=Sunrise+PG+1",
       "https://placehold.co/400x300/blue/white?text=Sunrise+PG+2"
@@ -73,9 +75,7 @@
       }
     ],
     "type": "Boys",
-    "updatedAt": "2025-08-31T15:10:36.014Z",
-    "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    "distance": 0.5
+    "updatedAt": "2025-08-31T16:42:45.684Z"
   },
   {
     "location": "Market Area",
@@ -90,9 +90,11 @@
       "Laundry",
       "Study Room"
     ],
-    "createdAt": "2025-08-30T07:21:44.445Z",
+    "createdAt": "2025-08-31T15:33:47.650Z",
     "description": "Safe PG for girls with CCTV security and 3 meals a day.",
+    "distance": 1.2,
     "foodDetails": "Pure vegetarian, healthy meals served thrice daily",
+    "image": "https://placehold.co/400x300/pink/white?text=Green+Nest+PG",
     "images": [
       "https://placehold.co/400x300/pink/white?text=Green+Nest+1",
       "https://placehold.co/400x300/pink/white?text=Green+Nest+2"
@@ -113,15 +115,13 @@
         "user": "68b1b85177a0429ff707d42e",
         "comment": "Good experience!",
         "stars": 4,
+        "date": "2025-08-31T15:23:23.168Z",
         "likes": 0,
-        "_id": "68b468eb123394c0a32add5d",
-        "date": "2025-08-31T15:23:23.168Z"
+        "_id": "68b468eb123394c0a32add5d"
       }
     ],
     "type": "Girls",
-    "updatedAt": "2025-08-31T15:23:23.167Z",
-    "image": "https://placehold.co/400x300/pink/white?text=Green+Nest+PG",
-    "distance": 1.2
+    "updatedAt": "2025-08-31T16:42:46.160Z"
   },
   {
     "location": "Bus Stand Area",
@@ -135,21 +135,46 @@
       "Laundry",
       "Study Room"
     ],
-    "createdAt": "2025-08-30T07:21:44.450Z",
+    "createdAt": "2025-08-31T15:33:47.715Z",
     "description": "Budget-friendly PG with essential amenities.",
+    "distance": 2,
     "foodDetails": "Home-style veg & non-veg meals, twice daily",
+    "image": "https://placehold.co/400x300/green/white?text=Comfort+Stay+PG",
     "images": [
       "https://placehold.co/400x300/green/white?text=Comfort+Stay+1",
       "https://placehold.co/400x300/green/white?text=Comfort+Stay+2"
     ],
     "ownerContact": "9812345670",
-    "rating": 3.8,
+    "rating": 4,
     "rent": 5000,
-    "reviews": [],
+    "reviews": [
+      {
+        "user": "68b46c6fac0c0c9ed7f0ef8b",
+        "comment": "Great user experience!",
+        "stars": 4,
+        "date": "2025-08-31T16:39:40.079Z",
+        "likes": 0,
+        "_id": "68b47acc103c0ce54a1d9d7e"
+      },
+      {
+        "user": "68b46c6fac0c0c9ed7f0ef8b",
+        "comment": "Mess facility should be improved",
+        "stars": 3,
+        "date": "2025-08-31T16:42:17.249Z",
+        "likes": 0,
+        "_id": "68b47b69103c0ce54a1d9dc0"
+      },
+      {
+        "user": "68b46c6fac0c0c9ed7f0ef8b",
+        "comment": "Budged friendly!",
+        "stars": 5,
+        "likes": 0,
+        "_id": "68b47ba9646a095c1158bda0",
+        "date": "2025-08-31T16:43:21.834Z"
+      }
+    ],
     "type": "Boys",
-    "updatedAt": "2025-08-31T15:10:36.057Z",
-    "image": "https://placehold.co/400x300/green/white?text=Comfort+Stay+PG",
-    "distance": 2
+    "updatedAt": "2025-08-31T16:43:21.832Z"
   },
   {
     "location": "Lotus Street",
@@ -165,21 +190,38 @@
       "Laundry",
       "Study Room"
     ],
-    "createdAt": "2025-08-30T07:21:44.453Z",
+    "createdAt": "2025-08-31T15:33:47.766Z",
     "description": "Premium girls PG with AC rooms and healthy meals.",
+    "distance": 0.6,
     "foodDetails": "Premium vegetarian meals with weekly specials",
+    "image": "https://placehold.co/400x300/purple/white?text=Lotus+PG",
     "images": [
       "https://placehold.co/400x300/purple/white?text=Lotus+PG+1",
       "https://placehold.co/400x300/purple/white?text=Lotus+PG+2"
     ],
     "ownerContact": "9321456789",
-    "rating": 4.7,
+    "rating": 5,
     "rent": 7000,
-    "reviews": [],
+    "reviews": [
+      {
+        "user": "68b46c6fac0c0c9ed7f0ef8b",
+        "comment": "Great experience!",
+        "stars": 5,
+        "date": "2025-08-31T15:55:09.468Z",
+        "likes": 0,
+        "_id": "68b4705dac0c0c9ed7f0efe3"
+      },
+      {
+        "user": "68b46c6fac0c0c9ed7f0ef8b",
+        "comment": "Great experience!",
+        "stars": 5,
+        "date": "2025-08-31T15:55:33.482Z",
+        "likes": 0,
+        "_id": "68b47075ac0c0c9ed7f0f00f"
+      }
+    ],
     "type": "Girls",
-    "updatedAt": "2025-08-31T15:10:36.068Z",
-    "image": "https://placehold.co/400x300/purple/white?text=Lotus+PG",
-    "distance": 0.6
+    "updatedAt": "2025-08-31T16:42:46.280Z"
   },
   {
     "location": "IT Park Area",
@@ -195,9 +237,11 @@
       "Laundry",
       "Study Room"
     ],
-    "createdAt": "2025-08-30T07:21:44.458Z",
+    "createdAt": "2025-08-31T15:33:47.837Z",
     "description": "Elite PG with luxury stay and top-class amenities.",
+    "distance": 3.5,
     "foodDetails": "Luxury dining experience with multi-cuisine veg & non-veg options",
+    "image": "https://placehold.co/400x300/gold/black?text=Cred+PG",
     "images": [
       "https://placehold.co/400x300/gold/black?text=Cred+PG+1",
       "https://placehold.co/400x300/gold/black?text=Cred+PG+2"
@@ -207,8 +251,6 @@
     "rent": 9000,
     "reviews": [],
     "type": "Co-ed",
-    "updatedAt": "2025-08-31T15:10:36.072Z",
-    "image": "https://placehold.co/400x300/gold/black?text=Cred+PG",
-    "distance": 3.5
+    "updatedAt": "2025-08-31T16:42:46.342Z"
   }
 ]

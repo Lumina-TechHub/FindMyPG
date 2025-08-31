@@ -19,6 +19,9 @@ const getPGById = async (req, res) => {
     const pg = await Pg.findById(req.params.id).populate('reviews.user', 'name email');
     if (!pg) return res.status(404).json({ error: "PG not found" });
 
+    // Sort reviews by date descending (latest first)
+    pg.reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+
     res.json(pg);
   } catch (err) {
     res.status(500).json({ message : "Server Error", error:err });
@@ -113,6 +116,9 @@ const getReviews = async (req, res) => {
   try {
     const pg = await Pg.findById(req.params.id).populate('reviews.user', 'name email');
     if (!pg) return res.status(404).json({ error: "PG not found" });
+
+    // Sort reviews by date descending (latest first)
+    pg.reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
 
     res.json(pg.reviews);
   } catch (err) {

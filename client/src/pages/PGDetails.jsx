@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { useAuth } from "../contexts/AuthContext";
 import { Loader2, MapPin, Users, Snowflake, Thermometer, Wifi, Coffee, ShieldCheck, Dumbbell, Car, Droplet, BookOpen, Phone, Star, IndianRupee, Ruler, Building2 } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function PGDetails() {
   const { id } = useParams();
@@ -126,6 +127,7 @@ export default function PGDetails() {
         if (reviewsResponse.ok) {
           const reviewsData = await reviewsResponse.json();
           setComments(reviewsData);
+          toast.success("Thank you for your review!");
         } else {
           setComments([]);
         }

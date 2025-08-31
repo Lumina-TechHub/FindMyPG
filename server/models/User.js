@@ -13,7 +13,7 @@ const userSchema = new mongoose.Schema({
   college: { type: String },
   course:{ type: String },
   yearOfStudy: { type: String },
-  preferedPG:{ type: String,enum:['Boys PG','Girls PG','Co-ed PG'] },
+  preferedPG:{ type: String,enum:['Boys PG','Girls PG','Co-ed PG'], default:'Co-ed PG'},
   budget: { type: Number },
   phone: { type: String},
   profilePhotoUrl: { type: String },
