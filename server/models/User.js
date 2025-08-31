@@ -6,7 +6,18 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, minlength: 6 },
   role: { type: String, enum: ['student', 'owner', 'admin'], default: 'student' },
-  avatarUrl: String
+  avatarUrl: {type: String},
+  collegeID: { type: String, unique: true, sparse: true  },
+  city: { type: String },
+  bio: { type: String, maxlength: 500 },
+  college: { type: String },
+  course:{ type: String },
+  yearOfStudy: { type: String },
+  preferedPG:{ type: String,enum:['Boys PG','Girls PG','Co-ed PG'] },
+  budget: { type: Number },
+  phone: { type: String},
+  profilePhotoUrl: { type: String },
+  coverPhotoUrl: { type: String }
 }, { timestamps: true });
 
 userSchema.pre('save', async function(next) {

@@ -1,9 +1,11 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { Loader2, MapPin, Users, Snowflake, Thermometer, Wifi, Coffee, ShieldCheck, Dumbbell, Car, Droplet, BookOpen, Phone, Star, IndianRupee, Ruler, Building2 } from "lucide-react";
 
 export default function FindPG() {
+  const navigate = useNavigate();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,7 +17,6 @@ export default function FindPG() {
     ac: "",
     amenities: []
   });
-  const [selectedPG, setSelectedPG] = useState(null);
   const [viewMode, setViewMode] = useState("grid"); // grid or list
 
   useEffect(() => {
@@ -270,8 +271,8 @@ export default function FindPG() {
                   style={{animationDelay: `${index * 0.1}s`}}
                 >
                   <div className="relative h-48">
-                    <img 
-                      src={pg.image || "https://via.placeholder.com/400x300?text=No+Image"} 
+                    <img
+                      src={pg.image || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop"}
                       alt={pg.name}
                       className="w-full h-full object-cover"
                     />
@@ -334,7 +335,7 @@ export default function FindPG() {
                     </div>
                     
                     <button
-                      onClick={() => setSelectedPG(pg)}
+                      onClick={() => navigate(`/pg/${pg._id}`)}
                       className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:scale-105 transform"
                     >
                       View Details
@@ -352,8 +353,8 @@ export default function FindPG() {
                   style={{animationDelay: `${index * 0.1}s`}}
                 >
                   <div className="flex gap-6">
-                    <img 
-                      src={pg.image || "https://via.placeholder.com/400x300?text=No+Image"} 
+                    <img
+                      src={pg.image || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop"}
                       alt={pg.name}
                       className="w-32 h-24 object-cover rounded-lg"
                     />
@@ -411,7 +412,7 @@ export default function FindPG() {
                       </div>
                       
                       <button
-                        onClick={() => setSelectedPG(pg)}
+                        onClick={() => navigate(`/pg/${pg._id}`)}
                         className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:scale-105 transform"
                       >
                         View Details
@@ -426,124 +427,7 @@ export default function FindPG() {
       </div>
 
       {/* PG Details Modal */}
-      {selectedPG && (
-        <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade-in"
-          onClick={() => setSelectedPG(null)}
-        >
-          <div
-            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-6">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="text-2xl font-bold text-gray-800">{selectedPG.name}</h3>
-                <button
-                  onClick={() => setSelectedPG(null)}
-                  className="text-gray-500 hover:text-gray-700 text-2xl"
-                >
-                  ×
-                </button>
-              </div>
-              
-              {/* Image Gallery */}
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {selectedPG.images?.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${selectedPG.name} ${index + 1}`}
-                    className="w-full h-32 object-cover rounded-lg"
-                  />
-                )) || (
-                  <div className="col-span-3 flex items-center justify-center h-32 bg-gray-100 rounded-lg">
-                    <Building2 size={32} className="text-gray-400" />
-                  </div>
-                )}
-              </div>
-              
-              {/* Details */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Location & Details</h4>
-                  <div className="space-y-2 text-gray-600">
-                    <p className="flex items-center">
-                      <MapPin size={16} className="mr-2" />
-                      <strong>Location:</strong> {selectedPG.location || "Not specified"}
-                    </p>
-                    <p className="flex items-center">
-                      <IndianRupee size={16} className="mr-2" />
-                      <strong>Rent:</strong> ₹{selectedPG.rent?.toLocaleString() || "N/A"}/month
-                    </p>
-                    <p className="flex items-center">
-                      <Ruler size={16} className="mr-2" />
-                      <strong>Distance:</strong> {selectedPG.distance ? `${selectedPG.distance} km` : "N/A"} from college
-                    </p>
-                    <p className="flex items-center">
-                      <Users size={16} className="mr-2" />
-                      <strong>PG Type:</strong> {selectedPG.type || "N/A"}
-                    </p>
-                    <p className="flex items-center">
-                      {selectedPG.amenities?.includes("AC") ? (
-                        <Snowflake size={16} className="mr-2" />
-                      ) : (
-                        <Thermometer size={16} className="mr-2" />
-                      )}
-                      <strong>AC:</strong> {selectedPG.amenities?.includes("AC") ? 'Available' : 'Not Available'}
-                    </p>
-                    <p className="flex items-center">
-                      <Star size={16} className="mr-2" />
-                      <strong>Rating:</strong> {selectedPG.rating?.toFixed(1) || "N/A"}/5
-                    </p>
-                  </div>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold text-gray-800 mb-3">Amenities</h4>
-                  <div className="grid grid-cols-2 gap-2">
-                    {selectedPG.amenities?.length!=0 && selectedPG.amenities.map((facility) => (
-                      <div key={facility} className="flex items-center space-x-2">
-                        <span className="text-green-500">✓</span>
-                        <span className="text-gray-600">{facility}</span>
-                      </div>
-                    )) || (
-                      <div className="col-span-2 text-gray-500">No amenities listed</div>
-                    )}
-                  </div>
-                </div>
-              </div>
-              
-              <div className="mt-6">
-                <h4 className="font-semibold text-gray-800 mb-3">Food</h4>
-                <p className="text-gray-600">{selectedPG.foodDetails || "Food details not specified"}</p>
-              </div>
-              
-              <div className="mt-6">
-                <h4 className="font-semibold text-gray-800 mb-3">Owner Contact</h4>
-                <div className="flex gap-3 items-center">
-                  <input
-                    type="tel"
-                    value={selectedPG.ownerContact || ""}
-                    readOnly
-                    className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50"
-                  />
-                  <button
-                    onClick={() => {
-                      if (selectedPG.ownerContact) {
-                        window.open(`tel:${selectedPG.ownerContact}`);
-                      }
-                    }}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center"
-                  >
-                    <Phone size={16} className="mr-2" />
-                    Call
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Removed modal code as navigation to PGDetails page is implemented */}
     </div>
   );
 }

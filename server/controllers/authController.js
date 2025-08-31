@@ -60,4 +60,27 @@ const deleteAccount = asyncHandler(async (req,res) => {
   res.json({ message: 'Account deleted' });
 });
 
-module.exports = { register, login, me, logout, deleteAccount };
+const updateAccount = asyncHandler(async (req, res) => {
+  const { user } = req.body;
+  if(!user) {
+    return res.status(400).json({ message: 'No user data provided' });
+  }
+  try{
+    const id=req.params.id;
+    if(id!==req.user._id.toString()){
+      return res.status(403).json({ message: 'Unauthorized to update this account' });
+    }
+    const updatedUser = await User.findByIdAndUpdate(id, user, { new: true, runValidators: true });
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    else{
+      res.json({message:"User Account updated successfully!", user: updatedUser });
+    }
+  }
+  catch(error){
+    res.status(400).json({ message:"Failed to update user account!",error: error.message });
+  }
+});
+
+module.exports = { register, login, me, logout, deleteAccount, updateAccount };

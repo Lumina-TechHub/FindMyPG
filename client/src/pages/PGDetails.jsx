@@ -1,162 +1,70 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-
-// Mock data for PG accommodations (same as FindPG.js)
-const pgData = [
-  { id: 1,
-    name: "Student Haven PG",
-    location: "Near Delhi University",
-    rent: 8000,
-    distance: "0.5 km",
-    gender: "Boys",
-    ac: true,
-    rating: 4.5,
-    ownerContact: "9876543210",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Laundry", "Food", "Security", "Parking"],
-    description: "A comfortable and safe accommodation perfect for students."
-  },
-  {
-    id: 2,
-    name: "Comfort Zone Hostel",
-    location: "Near Jamia Millia",
-    rent: 12000,
-    distance: "1.2 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.2,
-    ownerContact: "9123456780",
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Gym"],
-    description: "Premium accommodation with modern amenities and facilities."
-  },
-  {
-    id: 3,
-    name: "Green Valley PG",
-    location: "Near JNU",
-    rent: 6500,
-    distance: "0.8 km",
-    gender: "Boys",
-    ac: false,
-    rating: 4.0,
-    ownerContact: "9812345670",
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Food", "Security", "Garden"],
-    description: "Eco-friendly accommodation with a peaceful environment."
-  },
-  {
-    id: 4,
-    name: "Premium Student Living",
-    location: "Near IIT Delhi",
-    rent: 15000,
-    distance: "1.5 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.8,
-    ownerContact: "9000012345",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Gym", "Study Room"],
-    description: "Luxury accommodation with premium facilities and services."
-  },
-  {
-    id: 5,
-    name: "Budget Friendly PG",
-    location: "Near DU North Campus",
-    rent: 5000,
-    distance: "0.3 km",
-    gender: "Boys",
-    ac: false,
-    rating: 3.8,
-    ownerContact: "9090909090",
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "Security", "Basic Amenities"],
-    description: "Affordable accommodation for budget-conscious students."
-  },
-  {
-    id: 6,
-    name: "Modern Student Hub",
-    location: "Near DTU",
-    rent: 11000,
-    distance: "1.0 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.3,
-    ownerContact: "8080808080",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ],
-    amenities: ["Wi-Fi", "AC", "Food", "Security", "Recreation Room"],
-    description: "Modern accommodation with contemporary design and facilities."
-  }
-];
-
-// Mock comments and reviews data
-const mockComments = [
-  {
-    id: 1,
-    userName: "Rahul Kumar",
-    rating: 5,
-    comment: "Great place to stay! Clean rooms and friendly staff. Food is also good.",
-    date: "2024-01-15",
-    helpful: 12
-  },
-  {
-    id: 2,
-    userName: "Priya Sharma",
-    rating: 4,
-    comment: "Good location and reasonable rent. The amenities are as described.",
-    date: "2024-01-10",
-    helpful: 8
-  },
-  {
-    id: 3,
-    userName: "Amit Singh",
-    rating: 3,
-    comment: "Decent place but could be cleaner. Staff is helpful though.",
-    date: "2024-01-05",
-    helpful: 5
-  }
-];
+import { Loader2, MapPin, Users, Snowflake, Thermometer, Wifi, Coffee, ShieldCheck, Dumbbell, Car, Droplet, BookOpen, Phone, Star, IndianRupee, Ruler, Building2 } from "lucide-react";
 
 export default function PGDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [pg, setPg] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [activeImage, setActiveImage] = useState(0);
   const [newComment, setNewComment] = useState("");
   const [newRating, setNewRating] = useState(5);
-  const [comments, setComments] = useState(mockComments);
+  const [comments, setComments] = useState([]);
   const [showCommentForm, setShowCommentForm] = useState(false);
 
-  const pg = pgData.find(p => p.id === parseInt(id));
+  useEffect(() => {
+    const fetchPGDetails = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(`http://localhost:8000/api/pgs/${id}`);
+        if (!response.ok) throw new Error("Failed to fetch PG details");
+        const pgData = await response.json();
+        setPg(pgData);
+        setComments(pgData.reviews || []);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (id) {
+      fetchPGDetails();
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Navbar />
+        <div className="flex items-center justify-center h-64">
+          <Loader2 className="animate-spin" size={48} />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Navbar />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-red-600 mb-4">Error: {error}</h2>
+            <button
+              onClick={() => navigate('/find-pg')}
+              className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600"
+            >
+              Back to Search
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!pg) {
     return (
@@ -209,7 +117,7 @@ export default function PGDetails() {
       {/* Hero Section with Main Image */}
       <div className="relative h-96 bg-gray-900">
         <img
-          src={pg.images[activeImage]}
+          src={pg.images && pg.images.length > 0 ? pg.images[activeImage] : pg.image || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop"}
           alt={pg.name}
           className="w-full h-full object-cover opacity-80"
         />
@@ -243,17 +151,25 @@ export default function PGDetails() {
             <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
               <h2 className="text-2xl font-bold text-gray-800 mb-4">Photo Gallery</h2>
               <div className="grid grid-cols-3 gap-4 mb-4">
-                {pg.images.map((image, index) => (
+                {pg.images && pg.images.length > 0 ? (
+                  pg.images.map((image, index) => (
+                    <img
+                      key={index}
+                      src={image}
+                      alt={`${pg.name} ${index + 1}`}
+                      className={`w-full h-32 object-cover rounded-lg cursor-pointer transition-all ${
+                        activeImage === index ? 'ring-4 ring-blue-500' : 'hover:opacity-80'
+                      }`}
+                      onClick={() => setActiveImage(index)}
+                    />
+                  ))
+                ) : (
                   <img
-                    key={index}
-                    src={image}
-                    alt={`${pg.name} ${index + 1}`}
-                    className={`w-full h-32 object-cover rounded-lg cursor-pointer transition-all ${
-                      activeImage === index ? 'ring-4 ring-blue-500' : 'hover:opacity-80'
-                    }`}
-                    onClick={() => setActiveImage(index)}
+                    src={pg.image || "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop"}
+                    alt={pg.name}
+                    className="w-full h-32 object-cover rounded-lg"
                   />
-                ))}
+                )}
               </div>
             </div>
 
@@ -267,8 +183,8 @@ export default function PGDetails() {
                     <p>📍 <strong>Location:</strong> {pg.location}</p>
                     <p>💰 <strong>Rent:</strong> ₹{pg.rent.toLocaleString()}/month</p>
                     <p>📏 <strong>Distance:</strong> {pg.distance} from college</p>
-                    <p>🚻 <strong>PG Type:</strong> {pg.gender}</p>
-                    <p>{pg.ac ? '❄️' : '🌡️'} <strong>AC:</strong> {pg.ac ? 'Available' : 'Not Available'}</p>
+                    <p>🚻 <strong>PG Type:</strong> {pg.type}</p>
+                    <p>{pg.amenities?.includes('AC') ? '❄️' : '🌡️'} <strong>AC:</strong> {pg.amenities?.includes('AC') ? 'Available' : 'Not Available'}</p>
                     <p>⭐ <strong>Rating:</strong> {pg.rating}/5</p>
                     <p>📞 <strong>Owner Contact:</strong> {pg.ownerContact}</p>
                   </div>
@@ -346,20 +262,20 @@ export default function PGDetails() {
 
               {/* Comments List */}
               <div className="space-y-6">
-                {comments.map((comment) => (
-                  <div key={comment.id} className="border-b border-gray-200 pb-6 last:border-b-0">
+                {comments.map((comment, index) => (
+                  <div key={index} className="border-b border-gray-200 pb-6 last:border-b-0">
                     <div className="flex justify-between items-start mb-2">
                       <div>
-                        <h4 className="font-semibold text-gray-800">{comment.userName}</h4>
+                        <h4 className="font-semibold text-gray-800">{comment.userName || "Anonymous User"}</h4>
                         <div className="flex items-center gap-2">
                           <div className="flex">
-                            {renderStars(comment.rating)}
+                            {renderStars(comment.stars || comment.rating || 5)}
                           </div>
-                          <span className="text-sm text-gray-500">{comment.date}</span>
+                          <span className="text-sm text-gray-500">{comment.date || new Date().toISOString().split('T')[0]}</span>
                         </div>
                       </div>
                       <button className="text-sm text-gray-500 hover:text-blue-500">
-                        👍 Helpful ({comment.helpful})
+                        👍 Helpful ({comment.helpful || 0})
                       </button>
                     </div>
                     <p className="text-gray-600">{comment.comment}</p>
@@ -418,7 +334,7 @@ export default function PGDetails() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">PG Type</span>
-                  <span className="font-semibold">{pg.gender}</span>
+                  <span className="font-semibold">{pg.type}</span>
                 </div>
               </div>
             </div>

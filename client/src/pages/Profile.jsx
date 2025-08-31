@@ -1,17 +1,16 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-//import { getAuthUser } from "../utils/Storage";
+import { useAuth } from "../contexts/AuthContext";
 import Navbar from "../components/Navbar";
-
+import {toast} from 'react-toastify';
 export default function Profile() {
   const navigate = useNavigate();
-  const user = getAuthUser();
+  const { user, loading, checkAuthStatus } = useAuth();
   const fileInputRef = useRef(null);
   
   const [profileData, setProfileData] = useState({
-    username: user?.email?.split('@')[0] || "Student",
-    fullName: "",
-    email: user?.email || "",
+    name: "",
+    email: "",
     phone: "",
     college: "",
     collegeId: "",
@@ -19,6 +18,8 @@ export default function Profile() {
     year: "",
     city: "",
     bio: "",
+    preferedPG: "",
+    budget: "",
     profilePhoto: null,
     coverPhoto: null
   });
@@ -26,6 +27,27 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("personal");
+
+  // Initialize profile data from AuthContext user
+  useEffect(() => {
+    if (user && user.user) {
+      const userData = user.user;
+      setProfileData(prev => ({
+        ...prev,
+        name: userData.name || userData.email?.split('@')[0] || "Student",
+        email: userData.email || "",
+        phone: userData.phone || "",
+        college: userData.college || "",
+        collegeId: userData.collegeID || "",
+        course: userData.course || "",
+        year: userData.yearOfStudy || "",
+        city: userData.city || "",
+        bio: userData.bio || "",
+        preferedPG: userData.preferedPG || "",
+        budget: userData.budget || ""
+      }));
+    }
+  }, [user]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -51,9 +73,45 @@ export default function Profile() {
 
   const handleSave = async () => {
     setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsLoading(false);
-    setIsEditing(false);
+    try {
+      const userData = {
+        name: profileData.name,
+        email: profileData.email,
+        phone: profileData.phone,
+        college: profileData.college,
+        collegeID: profileData.collegeId,
+        course: profileData.course,
+        yearOfStudy: profileData.year,
+        city: profileData.city,
+        bio: profileData.bio,
+        preferedPG: profileData.preferedPG,
+        budget: profileData.budget,
+        avatarUrl: profileData.profilePhoto // assuming it's a URL
+      };
+
+      const response = await fetch(`http://localhost:8000/api/auth/me/${user.user._id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({ user: userData }),
+      });
+
+      if (response.ok) {
+        await checkAuthStatus(); // Refresh user data
+        toast.success("Profile updated successfully!");
+        setIsEditing(false);
+      } else {
+        const errorData = await response.json();
+        toast.error("Failed to update profile!");
+      }
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      alert('An error occurred while updating the profile.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleCancel = () => {
@@ -66,6 +124,24 @@ export default function Profile() {
     fileInputRef.current.onchange = (e) => handlePhotoUpload(e, type);
     fileInputRef.current.click();
   };
+
+  // Show loading state while authentication is being checked
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading profile...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to login if user is not authenticated
+  if (!user) {
+    navigate('/login');
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -131,7 +207,7 @@ export default function Profile() {
           <div className="flex justify-between items-start">
             <div>
               <h1 className="text-3xl font-bold text-gray-800 mb-2">
-                {profileData.fullName || profileData.username}
+                {profileData.name}
               </h1>
               <p className="text-gray-600 mb-1">{profileData.college || "College not specified"}</p>
               <p className="text-gray-600">{profileData.course && profileData.year ? `${profileData.course} - Year ${profileData.year}` : "Course details not specified"}</p>
@@ -193,40 +269,26 @@ export default function Profile() {
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Name</label>
                   <input
                     type="text"
-                    name="fullName"
-                    value={profileData.fullName}
+                    name="name"
+                    value={profileData.name}
                     onChange={handleInputChange}
                     disabled={!isEditing}
                     className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                    placeholder="Enter your full name"
+                    placeholder="Enter your name"
                   />
                 </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Username</label>
-                  <input
-                    type="text"
-                    name="username"
-                    value={profileData.username}
-                    onChange={handleInputChange}
-                    disabled={!isEditing}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                    placeholder="Enter username"
-                  />
-                </div>
-                
+
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                   <input
                     type="email"
                     name="email"
                     value={profileData.email}
-                    onChange={handleInputChange}
-                    disabled={!isEditing}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                    disabled
+                    className="w-full rounded-lg border border-gray-300 px-4 py-2 bg-gray-100 cursor-not-allowed"
                     placeholder="Enter email address"
                   />
                 </div>
@@ -346,25 +408,33 @@ export default function Profile() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Preferred PG Type</label>
                   <select
+                    name="preferedPG"
+                    value={profileData.preferedPG}
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                   >
-                    <option>Boys PG</option>
-                    <option>Girls PG</option>
-                    <option>Unisex PG</option>
+                    <option value="">Select PG Type</option>
+                    <option value="Boys PG">Boys PG</option>
+                    <option value="Girls PG">Girls PG</option>
+                    <option value="Co-ed PG">Co-ed PG</option>
                   </select>
                 </div>
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Budget Range</label>
                   <select
+                    name="budget"
+                    value={profileData.budget}
+                    onChange={handleInputChange}
                     disabled={!isEditing}
                     className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                   >
-                    <option>₹5,000 - ₹8,000</option>
-                    <option>₹8,000 - ₹12,000</option>
-                    <option>₹12,000 - ₹15,000</option>
-                    <option>₹15,000+</option>
+                    <option value="">Select Budget Range</option>
+                    <option value="5000">₹5,000 - ₹8,000</option>
+                    <option value="8000">₹8,000 - ₹12,000</option>
+                    <option value="12000">₹12,000 - ₹15,000</option>
+                    <option value="15000">₹15,000+</option>
                   </select>
                 </div>
               </div>
