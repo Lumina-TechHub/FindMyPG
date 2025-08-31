@@ -8,7 +8,7 @@ const getAllPGs = async (req, res) => {
 
     res.json(pgs);
   } catch (err) {
-    res.status(500).json({ error: "Server Error" });
+    res.status(500).json({ message: "Server Error", err:err });
   }
 };
 
@@ -16,12 +16,12 @@ const getAllPGs = async (req, res) => {
 // @route   GET /api/pgs/:id
 const getPGById = async (req, res) => {
   try {
-    const pg = await Pg.findById(req.params.id);
+    const pg = await Pg.findById(req.params.id).populate('reviews.user', 'name email');
     if (!pg) return res.status(404).json({ error: "PG not found" });
 
     res.json(pg);
   } catch (err) {
-    res.status(500).json({ error: "Server Error" });
+    res.status(500).json({ message : "Server Error", error:err });
   }
 };
 
@@ -29,22 +29,44 @@ const getPGById = async (req, res) => {
 // @route   POST /api/pgs/:id/review
 const addReview = async (req, res) => {
   try {
-    const { user, comment, stars } = req.body;
+    const { comment, stars } = req.body;
+
+    // Validate input
+    if (typeof stars !== 'number' || stars < 1 || stars > 5) {
+      return res.status(400).json({ error: "Stars must be a number between 1 and 5" });
+    }
+
     const pg = await Pg.findById(req.params.id);
 
     if (!pg) return res.status(404).json({ error: "PG not found" });
 
-    pg.reviews.push({ user, comment, stars });
+    // Calculate new rating
+    const newRating = (pg.rating * pg.reviews.length + stars) / (pg.reviews.length + 1);
 
-    // Update average rating
-    pg.rating =
-      pg.reviews.reduce((acc, r) => acc + r.stars, 0) / pg.reviews.length;
+    // Add review using updateOne to avoid validation issues
+    await Pg.updateOne(
+      { _id: req.params.id },
+      {
+        $push: {
+          reviews: {
+            user: req.user._id,
+            comment,
+            stars,
+            likes: 0
+          }
+        },
+        $set: { rating: newRating }
+      }
+    );
 
-    await pg.save();
     await syncToJson(); // Sync to JSON after adding review
-    res.json(pg);
+
+    // Fetch updated PG with populated user info
+    const updatedPg = await Pg.findById(req.params.id).populate('reviews.user', 'name email');
+
+    res.json(updatedPg);
   } catch (err) {
-    res.status(500).json({ error: "Server Error" });
+    res.status(500).json({ err: err });
   }
 };
 
@@ -57,7 +79,7 @@ const deletePG = async (req, res) => {
     res.json({ message: "PG deleted successfully" });
     await syncToJson(); // Sync to JSON after deletion
   } catch (err) {
-    res.status(500).json({ error: "Server Error" });
+    res.status(500).json({ message: "Server Error", err:err });
   }
 };
 
@@ -85,4 +107,17 @@ const addPG = async (req, res) => {
     }
 }
 
-module.exports = { getAllPGs, getPGById, addReview, deletePG, updatePG, addPG };
+// @desc    Get reviews for a PG
+// @route   GET /api/pgs/:id/reviews
+const getReviews = async (req, res) => {
+  try {
+    const pg = await Pg.findById(req.params.id).populate('reviews.user', 'name email');
+    if (!pg) return res.status(404).json({ error: "PG not found" });
+
+    res.json(pg.reviews);
+  } catch (err) {
+    res.status(500).json({ message: "Server Error", error: err });
+  }
+};
+
+module.exports = { getAllPGs, getPGById, addReview, deletePG, updatePG, addPG, getReviews };

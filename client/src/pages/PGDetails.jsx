@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { useAuth } from "../contexts/AuthContext";
 import { Loader2, MapPin, Users, Snowflake, Thermometer, Wifi, Coffee, ShieldCheck, Dumbbell, Car, Droplet, BookOpen, Phone, Star, IndianRupee, Ruler, Building2 } from "lucide-react";
 
 export default function PGDetails() {
@@ -15,6 +16,8 @@ export default function PGDetails() {
   const [comments, setComments] = useState([]);
   const [showCommentForm, setShowCommentForm] = useState(false);
 
+  const { user } = useAuth();
+
   useEffect(() => {
     const fetchPGDetails = async () => {
       try {
@@ -23,7 +26,14 @@ export default function PGDetails() {
         if (!response.ok) throw new Error("Failed to fetch PG details");
         const pgData = await response.json();
         setPg(pgData);
-        setComments(pgData.reviews || []);
+        // Fetch reviews separately
+        const reviewsResponse = await fetch(`http://localhost:8000/api/pgs/${id}/reviews`);
+        if (reviewsResponse.ok) {
+          const reviewsData = await reviewsResponse.json();
+          setComments(reviewsData);
+        } else {
+          setComments([]);
+        }
         setError(null);
       } catch (err) {
         setError(err.message);
@@ -85,22 +95,49 @@ export default function PGDetails() {
     );
   }
 
-  const handleSubmitComment = () => {
+  // const { user } = useAuth();
+
+  const handleSubmitComment = async () => {
+    if (!user) {
+      alert("Please login to add a review.");
+      return;
+    }
     if (newComment.trim()) {
-      const comment = {
-        id: comments.length + 1,
-        userName: "Anonymous User",
-        rating: newRating,
-        comment: newComment,
-        date: new Date().toISOString().split('T')[0],
-        helpful: 0
-      };
-      setComments([comment, ...comments]);
-      setNewComment("");
-      setNewRating(5);
-      setShowCommentForm(false);
+      try {
+        const response = await fetch(`http://localhost:8000/api/pgs/${id}/review`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            comment: newComment,
+            stars: newRating
+          })
+        });
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || "Failed to add review");
+        }
+        const updatedPg = await response.json();
+        setPg(updatedPg);
+        // Fetch reviews again to update comments state
+        const reviewsResponse = await fetch(`http://localhost:8000/api/pgs/${id}/reviews`);
+        if (reviewsResponse.ok) {
+          const reviewsData = await reviewsResponse.json();
+          setComments(reviewsData);
+        } else {
+          setComments([]);
+        }
+        setNewComment("");
+        setNewRating(5);
+        setShowCommentForm(false);
+      } catch (error) {
+        alert(error.message);
+      }
     }
   };
+
 
   const renderStars = (rating) => {
     return [...Array(5)].map((_, i) => (
@@ -263,19 +300,19 @@ export default function PGDetails() {
               {/* Comments List */}
               <div className="space-y-6">
                 {comments.map((comment, index) => (
-                  <div key={index} className="border-b border-gray-200 pb-6 last:border-b-0">
+                  <div key={comment._id || index} className="border-b border-gray-200 pb-6 last:border-b-0">
                     <div className="flex justify-between items-start mb-2">
                       <div>
-                        <h4 className="font-semibold text-gray-800">{comment.userName || "Anonymous User"}</h4>
+                        <h4 className="font-semibold text-gray-800">{comment.user?.name || "Anonymous User"}</h4>
                         <div className="flex items-center gap-2">
                           <div className="flex">
-                            {renderStars(comment.stars || comment.rating || 5)}
+                            {renderStars(comment.stars)}
                           </div>
-                          <span className="text-sm text-gray-500">{comment.date || new Date().toISOString().split('T')[0]}</span>
+                          <span className="text-sm text-gray-500">{comment.createdAt ? new Date(comment.createdAt).toLocaleDateString() : new Date().toISOString().split('T')[0]}</span>
                         </div>
                       </div>
                       <button className="text-sm text-gray-500 hover:text-blue-500">
-                        👍 Helpful ({comment.helpful || 0})
+                        👍 Helpful ({comment.likes || 0})
                       </button>
                     </div>
                     <p className="text-gray-600">{comment.comment}</p>

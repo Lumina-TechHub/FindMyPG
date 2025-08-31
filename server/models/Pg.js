@@ -8,7 +8,7 @@ const pgSchema = new mongoose.Schema(
     rent: { type: Number, required: true },
     distance: { type: Number, required: true }, // in km
     amenities: [{ type: String }], // AC, Washing Machine, WiFi, etc.
-    food: { type: String, required: true },
+    food: { type: String },
     foodDetails:{ type: String },
     ownerContact: { type: String, required: true },
     location: {

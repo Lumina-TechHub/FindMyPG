@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Navbar from "../components/Navbar";
 
 export default function Contact() {
   const [form, setForm] = useState({ email: "", message: "" });
@@ -42,6 +43,8 @@ export default function Contact() {
           d="M0,160L60,165.3C120,171,240,181,360,165.3C480,149,600,107,720,117.3C840,128,960,192,1080,218.7C1200,245,1320,235,1380,229.3L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"
         />
       </svg>
+
+      <Navbar></Navbar>
 
       {/* Main content: left message + right contact box */}
       <div className="relative z-10 flex w-full max-w-4xl items-center justify-between">

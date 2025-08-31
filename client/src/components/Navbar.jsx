@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { clearAuthUser } from "../utils/Storage";
+// import { clearAuthUser } from "../utils/Storage";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);

@@ -5,8 +5,10 @@ const {
   addReview,
   deletePG,
   updatePG,
-  addPG
+  addPG,
+  getReviews
 } = require("../controllers/pgController");
+const { requireAuth } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -17,7 +19,10 @@ router.get("/", getAllPGs);
 router.get("/:id", getPGById);
 
 // Add review & rating
-router.post("/:id/review", addReview);
+router.post("/:id/review", requireAuth, addReview);
+
+//Fetch reviews for a PG
+router.get("/:id/reviews", getReviews);
 
 // Delete PG (admin only - later you can add auth middleware)
 router.delete("/:id", deletePG);
