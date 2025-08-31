@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import {toast} from "react-toastify"
 // import { clearAuthUser } from "../utils/Storage";
 
 export default function Navbar() {
@@ -15,8 +16,14 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
-  function handleLogout() {
-    clearAuthUser();
+  async function handleLogout() {
+    const response=await fetch("http://localhost:8000/api/auth/logout", {
+      method: "POST",
+      credentials: "include"
+    });
+    if(response.ok){
+      toast.success("Logged out successfully")
+    }
     navigate("/login");
   }
 
