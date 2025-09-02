@@ -1,6 +1,51 @@
 [
   {
-    "name": "Asha PG",
+    "name":"Aaradhya Girls PG",
+    "type": "Girls",
+    "address": "AL 264, AL block, Sector 2, Kolkata-700091",
+    "rent": 10000,
+    "distance": 1.3,
+    "amenities": ["AC","WiFi","Laundry","Microwave"],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "+91 98040 17894",
+    "location":[ {
+      "lat": 22.5726546,
+      "lng": 88.4208982
+    }],
+    "rating": 4.5,
+    "reviews": [],
+    "image": "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-e9i09xy9n0_u7vyqj.avif",
+    "images": [
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-9lghebp529_oo6sqy.avif",
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-e9i09xy9n0_u7vyqj.avif"
+    ],
+    "description": "One of the best Girls PG in this area"
+  },
+  {
+    "name": "Branded PG",
+    "type": "Boys",
+    "address": "MB 71, near HOTEL WELCOME INN, Sector V",
+    "rent":"7500",
+    "distance": 2.7,
+    "amenities": [],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "+91 82403 71519",
+    "location":[ {
+      "lat": 22.5726546,
+      "lng": 88.4208982
+    }],
+    "rating": 4.0,
+    "reviews": [],
+    "image": "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837651/unnamed_sdgjon.webp",
+    "images": [
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837651/unnamed_1_cetlxc.webp"
+    ],
+    "description": ""
+  },
+  {
+    "name":"Asha PG",
     "type": "Boys",
     "address": "Sector 2, Saltlake",
     "rent": 6500,
@@ -8,7 +53,7 @@
     "amenities": [],
     "food": "Not Available",
     "foodDetails": "",
-    "ownerContact": "67950dc80d171b55f2d42f50",
+    "ownerContact": "+91 9876543210",
     "location":[ {
       "lat": 22.5726546,
       "lng": 88.4208982
@@ -37,7 +82,7 @@
     ],
     "food": "Not Available",
     "foodDetails": "",
-    "ownerContact": "67950d7a0d171b55f2d42f46",
+    "ownerContact": "+91 8765432109",
     "location":[ {
       "lat": 21.9974,
       "lng": 79.0011
@@ -59,7 +104,7 @@
     "amenities": [],
     "food": "Not Available",
     "foodDetails": "",
-    "ownerContact": "67950dc80d171b55f2d42f50",
+    "ownerContact": "+91 7654321098",
     "location":[ {
       "lat": 22.5726546,
       "lng": 88.4208982
@@ -87,7 +132,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd330f4",
+    "ownerContact": "+91 6543210987",
     "location":[ {
       "lat": 22.57757973155847,
       "lng": 88.46403938873804
@@ -96,11 +141,7 @@
     "reviews": [],
     "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898688739_1000036580.jpg?alt=media&token=d7617890-eec0-4396-826f-e484b6d00d7f",
     "images": [
-      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898688739_1000036580.jpg?alt=media&token=d7617890-eec0-4396-826f-e484b6d00d7f",
-      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898697015_1000036580.jpg?alt=media&token=e1912864-541e-4c22-8bad-9664aaa4367e",
-      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898702654_1000036580.jpg?alt=media&token=87c4fe73-4d92-48b1-bbcb-ba13cdd8bcf2",
-      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898709367_1000036580.jpg?alt=media&token=3c95adcc-1930-4a95-baca-cfc6cc0313ac",
-      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898721115_1000036580.jpg?alt=media&token=d5da524a-bbec-469e-8b31-341f94e0cf95"
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898688739_1000036580.jpg?alt=media&token=d7617890-eec0-4396-826f-e484b6d00d7f"      
     ],
     "description": ""
   },
@@ -120,7 +161,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd330f7",
+    "ownerContact": "+91 5432109876",
     "location":[ {
       "lat": null,
       "lng": null
@@ -148,7 +189,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd330fb",
+    "ownerContact": "+91 4321098765",
     "location":[ {
       "lat": 22.576872212599973,
       "lng": 88.44543210758174
@@ -177,7 +218,7 @@
     ],
     "food": "Available",
     "foodDetails": "Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd33101",
+    "ownerContact": "+91 3210987654",
     "location":[ {
       "lat": 22.58146212347459,
       "lng": 88.4435069057908
@@ -192,34 +233,33 @@
     "description": "Best & Pocket Friendly, Home like Care. Price Starting from 2000/-"
   },
   {
-    "name": "Gppg Girls Pg",
+    "name": "GpPg Girls Pg",
     "type": "Girls",
-    "address": "",
+    "address": "BL 401, BL Block, Sector II, Bidhannagar, Kolkata",
     "rent": 7500,
-    "distance": null,
+    "distance": 1.8,
     "amenities": [
       "AC",
       "CCTV",
       "WiFi",
       "Laundry",
-      "Parking",
-      "daily basis also available for working girls and students"
+      "Parking"
     ],
     "food": "Available",
     "foodDetails": "Veg",
-    "ownerContact": "68291d8cd92bad97cfd33106",
+    "ownerContact": "+91 98041 24974",
     "location":[ {
       "lat": 40.760779299999996,
       "lng": -111.89104739999999
     }],
-    "rating": 0,
+    "rating": 3.3,
     "reviews": [],
     "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
     "images": [
       "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
       "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413920060_1000205465.jpg?alt=media&token=6d6468a1-5acd-47a6-bc0b-76dab8f2ee1a"
     ],
-    "description": "all modern facilities"
+    "description": "All modern facilities"
   },
   {
     "name": "Hello pg",
@@ -237,7 +277,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd3310b",
+    "ownerContact": "+91 1098765432",
     "location":[ {
       "lat": 22.5816625,
       "lng": 88.47104689999999
@@ -267,7 +307,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8cd92bad97cfd33110",
+    "ownerContact": "+91 9988776655",
     "location":[ {
       "lat": null,
       "lng": null
@@ -296,7 +336,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg",
-    "ownerContact": "68291d8cd92bad97cfd33113",
+    "ownerContact": "+91 8877665544",
     "location":[ {
       "lat": 22.574998628724583,
       "lng": 88.44450692039624
@@ -323,7 +363,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd33118",
+    "ownerContact": "+91 7766554433",
     "location":[ {
       "lat": 22.58291597556573,
       "lng": 88.43582806024135
@@ -350,7 +390,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd3311d",
+    "ownerContact": "+91 6655443322",
     "location":[ {
       "lat": 22.576222931382723,
       "lng": 88.44464141983137
@@ -379,7 +419,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd33122",
+    "ownerContact": "+91 5544332211",
     "location":[ {
       "lat": null,
       "lng": null
@@ -408,7 +448,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd33127",
+    "ownerContact": "+91 4433221100",
     "location":[ {
       "lat": 22.58150482040272,
       "lng": 88.44347688268111
@@ -436,7 +476,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd3312b",
+    "ownerContact": "+91 3322110099",
     "location":[ {
       "lat": 22.584903915273596,
       "lng": 88.42967020644141
@@ -464,7 +504,7 @@
     ],
     "food": "Available",
     "foodDetails": "Veg, Non-Veg",
-    "ownerContact": "68291d8dd92bad97cfd33130",
+    "ownerContact": "+91 2211009988",
     "location":[ {
       "lat": null,
       "lng": null
