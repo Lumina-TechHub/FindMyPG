@@ -1,256 +1,482 @@
 [
   {
-    "location": "City Center",
-    "_id": "68b2a6889a7771e506472fb7",
-    "name": "Sunrise Boys PG",
-    "__v": 0,
-    "address": "Near College Gate 1, Main Road, City Center",
-    "amenities": [
-      "AC",
-      "Food",
-      "Security",
-      "Laundry",
-      "Study Room"
-    ],
-    "createdAt": "2025-08-31T15:33:47.228Z",
-    "description": "Affordable PG near the college with all basic facilities.",
-    "distance": 0.5,
-    "foodDetails": "Veg & Non-Veg meals, 3 times a day (Breakfast, Lunch, Dinner)",
-    "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    "images": [
-      "https://placehold.co/400x300/blue/white?text=Sunrise+PG+1",
-      "https://placehold.co/400x300/blue/white?text=Sunrise+PG+2"
-    ],
-    "ownerContact": "9876543210",
+    "name": "Asha PG",
+    "type": "Boys",
+    "address": "Sector 2, Saltlake",
+    "rent": 6500,
+    "distance": null,
+    "amenities": [],
+    "food": "Not Available",
+    "foodDetails": "",
+    "ownerContact": "67950dc80d171b55f2d42f50",
+    "location":[ {
+      "lat": 22.5726546,
+      "lng": 88.4208982
+    }],
     "rating": 4.5,
-    "rent": 6000,
-    "reviews": [
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "great!",
-        "stars": 5,
-        "date": "2025-08-31T14:46:15.934Z",
-        "likes": 0,
-        "_id": "68b460371892fe0cebda7f75"
-      },
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "Food not hygenic!",
-        "stars": 3,
-        "date": "2025-08-31T14:49:06.469Z",
-        "likes": 0,
-        "_id": "68b460e21892fe0cebda7fa1"
-      },
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "Great experience!",
-        "stars": 5,
-        "date": "2025-08-31T14:55:33.348Z",
-        "likes": 0,
-        "_id": "68b462651892fe0cebda7fd5"
-      },
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "Poor!",
-        "stars": 5,
-        "date": "2025-08-31T14:55:50.030Z",
-        "likes": 0,
-        "_id": "68b462761892fe0cebda7ffc"
-      },
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "Great!",
-        "stars": 5,
-        "date": "2025-08-31T14:57:39.805Z",
-        "likes": 0,
-        "_id": "68b462e31892fe0cebda802a"
-      },
-      {
-        "user": "68b2799bece9f2e59a28400a",
-        "comment": "Great experience!",
-        "stars": 4,
-        "date": "2025-08-31T15:05:40.136Z",
-        "likes": 0,
-        "_id": "68b464c4123394c0a32adc7f"
-      }
-    ],
-    "type": "Boys",
-    "updatedAt": "2025-08-31T16:42:45.684Z"
-  },
-  {
-    "location": "Market Area",
-    "_id": "68b2a6889a7771e506472fb8",
-    "name": "Green Nest Girls PG",
-    "__v": 0,
-    "address": "Opposite Metro Station, Lane 3, Market Area",
-    "amenities": [
-      "WiFi",
-      "Food",
-      "Security",
-      "Laundry",
-      "Study Room"
-    ],
-    "createdAt": "2025-08-31T15:33:47.650Z",
-    "description": "Safe PG for girls with CCTV security and 3 meals a day.",
-    "distance": 1.2,
-    "foodDetails": "Pure vegetarian, healthy meals served thrice daily",
-    "image": "https://placehold.co/400x300/pink/white?text=Green+Nest+PG",
-    "images": [
-      "https://placehold.co/400x300/pink/white?text=Green+Nest+1",
-      "https://placehold.co/400x300/pink/white?text=Green+Nest+2"
-    ],
-    "ownerContact": "9123456780",
-    "rating": 2.5,
-    "rent": 5500,
-    "reviews": [
-      {
-        "user": "68b2799bece9f2e59a28400a",
-        "comment": "Poor experience!",
-        "stars": 1,
-        "date": "2025-08-31T15:10:35.985Z",
-        "likes": 0,
-        "_id": "68b465eb123394c0a32adce4"
-      },
-      {
-        "user": "68b1b85177a0429ff707d42e",
-        "comment": "Good experience!",
-        "stars": 4,
-        "date": "2025-08-31T15:23:23.168Z",
-        "likes": 0,
-        "_id": "68b468eb123394c0a32add5d"
-      }
-    ],
-    "type": "Girls",
-    "updatedAt": "2025-08-31T16:42:46.160Z"
-  },
-  {
-    "location": "Bus Stand Area",
-    "_id": "68b2a6889a7771e506472fb9",
-    "name": "Comfort Stay PG",
-    "__v": 0,
-    "address": "Lane 5, Behind Bus Stand",
-    "amenities": [
-      "WiFi",
-      "Food",
-      "Laundry",
-      "Study Room"
-    ],
-    "createdAt": "2025-08-31T15:33:47.715Z",
-    "description": "Budget-friendly PG with essential amenities.",
-    "distance": 2,
-    "foodDetails": "Home-style veg & non-veg meals, twice daily",
-    "image": "https://placehold.co/400x300/green/white?text=Comfort+Stay+PG",
-    "images": [
-      "https://placehold.co/400x300/green/white?text=Comfort+Stay+1",
-      "https://placehold.co/400x300/green/white?text=Comfort+Stay+2"
-    ],
-    "ownerContact": "9812345670",
-    "rating": 4,
-    "rent": 5000,
-    "reviews": [
-      {
-        "user": "68b46c6fac0c0c9ed7f0ef8b",
-        "comment": "Great user experience!",
-        "stars": 4,
-        "date": "2025-08-31T16:39:40.079Z",
-        "likes": 0,
-        "_id": "68b47acc103c0ce54a1d9d7e"
-      },
-      {
-        "user": "68b46c6fac0c0c9ed7f0ef8b",
-        "comment": "Mess facility should be improved",
-        "stars": 3,
-        "date": "2025-08-31T16:42:17.249Z",
-        "likes": 0,
-        "_id": "68b47b69103c0ce54a1d9dc0"
-      },
-      {
-        "user": "68b46c6fac0c0c9ed7f0ef8b",
-        "comment": "Budged friendly!",
-        "stars": 5,
-        "likes": 0,
-        "_id": "68b47ba9646a095c1158bda0",
-        "date": "2025-08-31T16:43:21.834Z"
-      }
-    ],
-    "type": "Boys",
-    "updatedAt": "2025-08-31T16:43:21.832Z"
-  },
-  {
-    "location": "Lotus Street",
-    "_id": "68b2a6889a7771e506472fba",
-    "name": "Lotus Premium Girls PG",
-    "__v": 0,
-    "address": "Near College Gate 2, Lotus Street",
-    "amenities": [
-      "WiFi",
-      "AC",
-      "Food",
-      "Security",
-      "Laundry",
-      "Study Room"
-    ],
-    "createdAt": "2025-08-31T15:33:47.766Z",
-    "description": "Premium girls PG with AC rooms and healthy meals.",
-    "distance": 0.6,
-    "foodDetails": "Premium vegetarian meals with weekly specials",
-    "image": "https://placehold.co/400x300/purple/white?text=Lotus+PG",
-    "images": [
-      "https://placehold.co/400x300/purple/white?text=Lotus+PG+1",
-      "https://placehold.co/400x300/purple/white?text=Lotus+PG+2"
-    ],
-    "ownerContact": "9321456789",
-    "rating": 5,
-    "rent": 7000,
-    "reviews": [
-      {
-        "user": "68b46c6fac0c0c9ed7f0ef8b",
-        "comment": "Great experience!",
-        "stars": 5,
-        "date": "2025-08-31T15:55:09.468Z",
-        "likes": 0,
-        "_id": "68b4705dac0c0c9ed7f0efe3"
-      },
-      {
-        "user": "68b46c6fac0c0c9ed7f0ef8b",
-        "comment": "Great experience!",
-        "stars": 5,
-        "date": "2025-08-31T15:55:33.482Z",
-        "likes": 0,
-        "_id": "68b47075ac0c0c9ed7f0f00f"
-      }
-    ],
-    "type": "Girls",
-    "updatedAt": "2025-08-31T16:42:46.280Z"
-  },
-  {
-    "location": "IT Park Area",
-    "_id": "68b2a6889a7771e506472fbb",
-    "name": "Cred Elite PG",
-    "__v": 0,
-    "address": "Sector 15, Near IT Park",
-    "amenities": [
-      "WiFi",
-      "AC",
-      "Food",
-      "Security",
-      "Laundry",
-      "Study Room"
-    ],
-    "createdAt": "2025-08-31T15:33:47.837Z",
-    "description": "Elite PG with luxury stay and top-class amenities.",
-    "distance": 3.5,
-    "foodDetails": "Luxury dining experience with multi-cuisine veg & non-veg options",
-    "image": "https://placehold.co/400x300/gold/black?text=Cred+PG",
-    "images": [
-      "https://placehold.co/400x300/gold/black?text=Cred+PG+1",
-      "https://placehold.co/400x300/gold/black?text=Cred+PG+2"
-    ],
-    "ownerContact": "9001234567",
-    "rating": 4.9,
-    "rent": 9000,
     "reviews": [],
+    "image": "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737825188/h5wvoflwp6wfxw4ab3ng.jpg",
+    "images": [
+      "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737825188/h5wvoflwp6wfxw4ab3ng.jpg",
+      "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737831044/bnhs1vqsk7qrnz9v4r1h.jpg",
+      "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737829600/kc97fhmjqi4niz7mqc3y.png"
+    ],
+    "description": "Best Pg in this area for men."
+  },
+  {
+    "name": "Midland Park Building",
     "type": "Co-ed",
-    "updatedAt": "2025-08-31T16:42:46.342Z"
+    "address": "Nayapatti, Sector 5",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "Parking",
+      "Security"
+    ],
+    "food": "Not Available",
+    "foodDetails": "",
+    "ownerContact": "67950d7a0d171b55f2d42f46",
+    "location":[ {
+      "lat": 21.9974,
+      "lng": 79.0011
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737831044/bnhs1vqsk7qrnz9v4r1h.jpg",
+    "images": [
+      "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737831044/bnhs1vqsk7qrnz9v4r1h.jpg"
+    ],
+    "description": "Best PG in Sector 5"
+  },
+  {
+    "name": "Asha PG 2",
+    "type": "Boys",
+    "address": "Sector 2, Saltlake",
+    "rent": 6500,
+    "distance": null,
+    "amenities": [],
+    "food": "Not Available",
+    "foodDetails": "",
+    "ownerContact": "67950dc80d171b55f2d42f50",
+    "location":[ {
+      "lat": 22.5726546,
+      "lng": 88.4208982
+    }],
+    "rating": 4.5,
+    "reviews": [],
+    "image": "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737825188/h5wvoflwp6wfxw4ab3ng.jpg",
+    "images": [
+      "http://res.cloudinary.com/dsnd8z41o/image/upload/v1737825188/h5wvoflwp6wfxw4ab3ng.jpg"
+    ],
+    "description": "Best Pg in this area for men."
+  },
+  {
+    "name": "Kashana Housing",
+    "type": "Girls",
+    "address": "Street221,CA block, action area 1",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd330f4",
+    "location":[ {
+      "lat": 22.57757973155847,
+      "lng": 88.46403938873804
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898688739_1000036580.jpg?alt=media&token=d7617890-eec0-4396-826f-e484b6d00d7f",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898688739_1000036580.jpg?alt=media&token=d7617890-eec0-4396-826f-e484b6d00d7f",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898697015_1000036580.jpg?alt=media&token=e1912864-541e-4c22-8bad-9664aaa4367e",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898702654_1000036580.jpg?alt=media&token=87c4fe73-4d92-48b1-bbcb-ba13cdd8bcf2",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898709367_1000036580.jpg?alt=media&token=3c95adcc-1930-4a95-baca-cfc6cc0313ac",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732898721115_1000036580.jpg?alt=media&token=d5da524a-bbec-469e-8b31-341f94e0cf95"
+    ],
+    "description": ""
+  },
+  {
+    "name": "BARSHA PG",
+    "type": "Girls",
+    "address": "NAYAPATTI ,TECHNOPOLIS",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "None"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd330f7",
+    "location":[ {
+      "lat": null,
+      "lng": null
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732736754352_1000131127.jpg?alt=media&token=611d2e16-de3b-45d5-8d74-bde5e8a07276",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732736754352_1000131127.jpg?alt=media&token=611d2e16-de3b-45d5-8d74-bde5e8a07276",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732736722328_1000131127.jpg?alt=media&token=dc333c8a-c951-46e2-861f-6c18d13873e0"
+    ],
+    "description": "NEARBY TECHNOPOLIS BUILDING , HUB OF TECHNO INDIA STUDENTS"
+  },
+  {
+    "name": "Maa Santoshi PG",
+    "type": "Co-ed",
+    "address": "MB 238/1 Near Chitrakut Mahishbathan",
+    "rent": 7500,
+    "distance": null,
+    "amenities": [
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd330fb",
+    "location":[ {
+      "lat": 22.576872212599973,
+      "lng": 88.44543210758174
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732971562979_1000006231.jpg?alt=media&token=e98add62-b0e9-4501-9e37-92f062679580",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732971562979_1000006231.jpg?alt=media&token=e98add62-b0e9-4501-9e37-92f062679580"
+    ],
+    "description": "Lake View Balcony"
+  },
+  {
+    "name": "Narayan House",
+    "type": "Co-ed",
+    "address": "Shantiniketan Complex, Mohisgote,Krishnapur Main Road",
+    "rent": 0,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "Fooding,Maintenanace,Water,Electricity,"
+    ],
+    "food": "Available",
+    "foodDetails": "Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd33101",
+    "location":[ {
+      "lat": 22.58146212347459,
+      "lng": 88.4435069057908
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1746382798890_1000077406.jpg?alt=media&token=b7d43c60-15fc-4359-87c1-b03ff27ee49e",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1746382798890_1000077406.jpg?alt=media&token=b7d43c60-15fc-4359-87c1-b03ff27ee49e",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1746382815014_1000077406.jpg?alt=media&token=d7277aec-e7a1-4269-a5b5-d9203cf76802"
+    ],
+    "description": "Best & Pocket Friendly, Home like Care. Price Starting from 2000/-"
+  },
+  {
+    "name": "Gppg Girls Pg",
+    "type": "Girls",
+    "address": "",
+    "rent": 7500,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "daily basis also available for working girls and students"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg",
+    "ownerContact": "68291d8cd92bad97cfd33106",
+    "location":[ {
+      "lat": 40.760779299999996,
+      "lng": -111.89104739999999
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413920060_1000205465.jpg?alt=media&token=6d6468a1-5acd-47a6-bc0b-76dab8f2ee1a"
+    ],
+    "description": "all modern facilities"
+  },
+  {
+    "name": "Hello pg",
+    "type": "Co-ed",
+    "address": "BE 106, STREET NO 174, NEWTOWN ACTION AREA 1, KOLKATA-700156",
+    "rent": 11000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "Hotel and Guest house"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd3310b",
+    "location":[ {
+      "lat": 22.5816625,
+      "lng": 88.47104689999999
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734963563011_1000242116.jpg?alt=media&token=55fa0fbb-e231-48c9-b79a-192aecbe39b2",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734963563011_1000242116.jpg?alt=media&token=55fa0fbb-e231-48c9-b79a-192aecbe39b2",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734962822936_1000242116.jpg?alt=media&token=4f3ee64b-9b52-44f8-9ab2-16cec533a428"
+    ],
+    "description": ""
+  },
+  {
+    "name": "APPAYAN PG",
+    "type": "Boys",
+    "address": "NAYAPATTI , TECHNOPOLIS",
+    "rent": 7500,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "None"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8cd92bad97cfd33110",
+    "location":[ {
+      "lat": null,
+      "lng": null
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732737379662_1000131181.jpg?alt=media&token=0099aecf-cdd2-4f63-8b4f-8e99ec724612",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732737379662_1000131181.jpg?alt=media&token=0099aecf-cdd2-4f63-8b4f-8e99ec724612"
+    ],
+    "description": "The best rated in Fooding."
+  },
+  {
+    "name": "Maa Santoshi PG",
+    "type": "Co-ed",
+    "address": "MB 238/1 Near Chitrakut Mahishbathan",
+    "rent": 9000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "Gyser"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg",
+    "ownerContact": "68291d8cd92bad97cfd33113",
+    "location":[ {
+      "lat": 22.574998628724583,
+      "lng": 88.44450692039624
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732972051860_1000006231.jpg?alt=media&token=3db37dfa-f758-429e-bcd1-5e47d1fc4d63",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732972051860_1000006231.jpg?alt=media&token=3db37dfa-f758-429e-bcd1-5e47d1fc4d63"
+    ],
+    "description": "Lake Side View"
+  },
+  {
+    "name": "NP 13",
+    "type": "Boys",
+    "address": "NAYAPATTI Sector 2",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd33118",
+    "location":[ {
+      "lat": 22.58291597556573,
+      "lng": 88.43582806024135
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734993317387_1000138649.jpg?alt=media&token=6661acb0-d9fc-4748-996b-ccce1b72c946",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734993317387_1000138649.jpg?alt=media&token=6661acb0-d9fc-4748-996b-ccce1b72c946"
+    ],
+    "description": "The Trusted PG for students in Sector 2"
+  },
+  {
+    "name": "Royal PG",
+    "type": "Boys",
+    "address": "Aq block Rose Apartment",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd3311d",
+    "location":[ {
+      "lat": 22.576222931382723,
+      "lng": 88.44464141983137
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734426425731_1000035684.jpg?alt=media&token=a8efdcc6-7621-4396-b7b7-0e38f915212a",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734426425731_1000035684.jpg?alt=media&token=a8efdcc6-7621-4396-b7b7-0e38f915212a"
+    ],
+    "description": "WIFI,Washingmachine,fridge,Drinkingwater etc"
+  },
+  {
+    "name": "SABITA PG",
+    "type": "Girls",
+    "address": "NAYAPATTI, TECHNOPOLIS",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "Common Washing Machine"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd33122",
+    "location":[ {
+      "lat": null,
+      "lng": null
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732736138552_1000131088.jpg?alt=media&token=79da6776-cc81-43e9-8eac-9840a8b9d138",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732736138552_1000131088.jpg?alt=media&token=79da6776-cc81-43e9-8eac-9840a8b9d138"
+    ],
+    "description": "Nearest to TECHNOPOLIS Building"
+  },
+  {
+    "name": "Narayan House",
+    "type": "Co-ed",
+    "address": "Krishnapur Main Road, Mohisgote",
+    "rent": 8500,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "2 Time Meals ."
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd33127",
+    "location":[ {
+      "lat": 22.58150482040272,
+      "lng": 88.44347688268111
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732894359626_1000316074.jpg?alt=media&token=76fd3c0c-24a9-4279-bbcc-2b09dabfeebd",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732894359626_1000316074.jpg?alt=media&token=76fd3c0c-24a9-4279-bbcc-2b09dabfeebd"
+    ],
+    "description": "Offering Both meals & Complimentary Breakfast on demand"
+  },
+  {
+    "name": "BL 47",
+    "type": "Girls",
+    "address": "BL BLOCK SECTOR 2",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "AC",
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd3312b",
+    "location":[ {
+      "lat": 22.584903915273596,
+      "lng": 88.42967020644141
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734992892421_1000138652.jpg?alt=media&token=830b1af6-6e72-448a-a6a3-27187d4c021c",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1734992892421_1000138652.jpg?alt=media&token=830b1af6-6e72-448a-a6a3-27187d4c021c"
+    ],
+    "description": "The best girls PG nearest to Techno college ."
+  },
+  {
+    "name": "ASHA PG",
+    "type": "Boys",
+    "address": "CL Block,SECTOR 2",
+    "rent": 8000,
+    "distance": null,
+    "amenities": [
+      "CCTV",
+      "WiFi",
+      "Laundry",
+      "Parking",
+      "None"
+    ],
+    "food": "Available",
+    "foodDetails": "Veg, Non-Veg",
+    "ownerContact": "68291d8dd92bad97cfd33130",
+    "location":[ {
+      "lat": null,
+      "lng": null
+    }],
+    "rating": 0,
+    "reviews": [],
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732735756584_1000130983.jpg?alt=media&token=630c85ff-556d-40b5-9547-9330aab33641",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732735756584_1000130983.jpg?alt=media&token=630c85ff-556d-40b5-9547-9330aab33641",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732735128010_1000130990.jpg?alt=media&token=253e0ac8-bfbb-4719-9d5a-5ab7fae0928e",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1732735134347_1000130986.jpg?alt=media&token=62da7a0f-fbf1-4d07-8d06-60c73206b312"
+    ],
+    "description": "Best location -nearest to Techno India and 2 minutes walking from saltlake sector 5 Metro Station"
   }
 ]

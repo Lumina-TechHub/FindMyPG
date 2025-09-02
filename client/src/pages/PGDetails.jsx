@@ -164,7 +164,7 @@ export default function PGDetails() {
         <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
           <div className="max-w-7xl mx-auto">
             <h1 className="text-4xl font-bold mb-2">{pg.name}</h1>
-            <p className="text-xl mb-2">📍 {pg.location}</p>
+            <p className="text-xl mb-2">📍 {pg.address}</p>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 {renderStars(pg.rating)}
@@ -219,7 +219,7 @@ export default function PGDetails() {
                 <div>
                   <h3 className="font-semibold text-gray-800 mb-3">Basic Information</h3>
                   <div className="space-y-3 text-gray-600">
-                    <p>📍 <strong>Location:</strong> {pg.location}</p>
+                    <p>📍 <strong>Location:</strong> {pg.address}</p>
                     <p>💰 <strong>Rent:</strong> ₹{pg.rent.toLocaleString()}/month</p>
                     <p>📏 <strong>Distance:</strong> {pg.distance} from college</p>
                     <p>🚻 <strong>PG Type:</strong> {pg.type}</p>
@@ -341,7 +341,7 @@ export default function PGDetails() {
                   <span className="text-2xl">📍</span>
                   <div>
                     <p className="font-semibold text-gray-800">Location</p>
-                    <p className="text-gray-600">{pg.location}</p>
+                    <p className="text-gray-600">{pg.address}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">

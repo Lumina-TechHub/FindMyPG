@@ -11,10 +11,10 @@ const pgSchema = new mongoose.Schema(
     food: { type: String },
     foodDetails:{ type: String },
     ownerContact: { type: String, required: true },
-    location: {
+    location:[ {
       lat: { type: Number },
       lng: { type: Number },
-    },
+    }],
     rating: { type: Number, default: 0 },
     reviews: [
       {

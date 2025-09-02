@@ -286,7 +286,7 @@ export default function FindPG() {
                     <h4 className="font-semibold text-gray-800 mb-2">{pg.name}</h4>
                     <p className="text-gray-600 text-sm mb-3 flex items-center">
                       <MapPin size={14} className="mr-1" />
-                      {pg.location || "Location not specified"}
+                      {pg.address || "Location not specified"}
                     </p>
                     
                     <div className="grid grid-cols-2 gap-2 text-sm text-gray-600 mb-4">
@@ -368,7 +368,7 @@ export default function FindPG() {
                       </div>
                       <p className="text-gray-600 text-sm mb-3 flex items-center">
                         <MapPin size={14} className="mr-1" />
-                        {pg.location || "Location not specified"}
+                        {pg.address || "Location not specified"}
                       </p>
                       
                       <div className="grid grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
