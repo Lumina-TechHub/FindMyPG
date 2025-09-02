@@ -1,6 +1,8 @@
 import Navbar from "../components/Navbar";
+import { useNavigate } from "react-router-dom";
 
 export default function About() {
+  const navigator = useNavigate();
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -11,7 +13,7 @@ export default function About() {
         <div className="relative z-10 flex items-center justify-center h-full text-center text-white px-4">
           <div>
             <h1 className="text-4xl font-bold mb-4 animate-slide-down">
-              About PG Finder
+              About FindMyPG
             </h1>
             <p className="text-xl animate-slide-down" style={{animationDelay: '0.2s'}}>
               Your trusted partner in finding perfect accommodations
@@ -69,7 +71,7 @@ export default function About() {
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <p className="text-gray-600 mb-4">
-                  PG Finder was born from the personal experience of our founders who struggled 
+                  FindMyPG was born from the personal experience of our founders who struggled 
                   to find suitable accommodations when they first moved to the city for their education. 
                   The process was overwhelming, time-consuming, and often led to disappointing results.
                 </p>
@@ -78,10 +80,10 @@ export default function About() {
                   That's why we created a platform that not only lists accommodations but also 
                   verifies them, provides detailed information, and offers a seamless booking experience.
                 </p>
-                <p className="text-gray-600">
+                {/* <p className="text-gray-600">
                   Today, we're proud to have helped thousands of students find their perfect 
                   accommodation and make their college journey more comfortable and enjoyable.
-                </p>
+                </p> */}
               </div>
               <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6">
                 <h3 className="font-semibold text-gray-800 mb-4">Why We Do This</h3>
@@ -156,6 +158,7 @@ export default function About() {
             </p>
             <button
               className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors hover:scale-105 transform"
+              onClick={()=> navigator("/find-pg")}
             >
               Start Searching Now
             </button>

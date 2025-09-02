@@ -9,68 +9,52 @@ const pgData = [
     name: "Aaradhya Girls PG",
     location:"AL-264, Sector 2, Kolkata-700091",
     rent: [8000,9000],
-    distance: "1.3 km from TMSL",
+    distance: "1.3 km",
     gender: "Girls",
     ac: true,
     rating: 4.5,
     ownerContact: "9876543210",
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
+    image: "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-e9i09xy9n0_u7vyqj.avif",
     images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-9lghebp529_oo6sqy.avif",
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837081/aradhya-girls-paying-guest-kolkata-hostels-for-women-e9i09xy9n0_u7vyqj.avif"
     ],
     amenities: ["Wi-Fi", "Laundry", "Food", "Security", "Parking"],
     description: "A comfortable and safe accommodation perfect for students."
   },
   {
     id: 2,
-    name: "Comfort Zone Hostel",
-    location: "Near Jamia Millia",
-    rent: 12000,
-    distance: "1.2 km",
-    gender: "Girls",
-    ac: true,
-    rating: 4.2,
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ]
+    "name": "Branded PG",
+    "gender": "Boys",
+    "location": "MB 71, near HOTEL WELCOME INN, Sector V",
+    "rent":"7500",
+    "distance":" 2.7 km",
+    ac: false,
+    "rating": 3.8,
+    "ownerContact": "+91 82403 71519",
+    "image": "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837651/unnamed_sdgjon.webp",
+    "images": [
+      "https://res.cloudinary.com/dbprq7a4w/image/upload/v1756837651/unnamed_1_cetlxc.webp"
+    ],
+    "description": "Affordable and convenient PG for boys"
   },
   {
     id: 3,
-    name: "Green Valley PG",
-    location: "Near JNU",
-    rent: 6500,
-    distance: "0.8 km",
-    gender: "Boys",
-    ac: false,
-    rating: 4.0,
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
-    ]
-  },
-  {
-    id: 4,
-    name: "Premium Student Living",
-    location: "Near IIT Delhi",
-    rent: 15000,
-    distance: "1.5 km",
-    gender: "Girls",
+    "name": "GpPg Girls Pg",
+    "gender": "Girls",
+    "location": "BL 401, BL Block, Sector II, Bidhannagar, Kolkata",
+    "rent": 7500,
+    "distance": "1.8 km",
     ac: true,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
-    ]
-  }
+    "rating": 3.3,
+    "ownerContact": "+91 98041 24974",
+    "image": "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
+    "images": [
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413838744_1000237652.jpg?alt=media&token=d5248b0e-ba38-4956-99b0-0aa3d9b43103",
+      "https://firebasestorage.googleapis.com/v0/b/myperfectpg-f6a53.appspot.com/o/images%2F1736413920060_1000205465.jpg?alt=media&token=6d6468a1-5acd-47a6-bc0b-76dab8f2ee1a"
+    ],
+    "description": "all modern facilities"
+  },
 ];
 
 export default function Dashboard() {
@@ -109,7 +93,9 @@ export default function Dashboard() {
             </p>
             <button
               className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors hover:scale-105 transform animate-slide-down"
-              style={{animationDelay: '0.4s'}}
+              onClick={() => nav("/find-pg")}
+              style={{animationDelay: '0.4s'} 
+              }
             >
               Start Searching
             </button>
@@ -131,7 +117,7 @@ export default function Dashboard() {
         {/* About Section */}
         <section className="mb-16 animate-slide-up">
           <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">About PG Finder</h3>
+            <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">About FindMyPG</h3>
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <p className="text-gray-600 mb-4">

@@ -39,7 +39,7 @@ export default function FindPG() {
   }, []);
 
   const filteredPGs = data.filter(pg => {
-    if (filters.location && !pg.location?.toLowerCase().includes(filters.location.toLowerCase())) return false;
+    if (filters.location && !pg.address?.toLowerCase().includes(filters.location.toLowerCase())) return false;
     if (filters.rent && pg.rent > parseInt(filters.rent)) return false;
     if (filters.distance && pg.distance > parseFloat(filters.distance)) return false;
     if (filters.type && pg.type !== filters.type) return false;
