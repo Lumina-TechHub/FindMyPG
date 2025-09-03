@@ -15,9 +15,11 @@ const userSchema = new mongoose.Schema({
   yearOfStudy: { type: String },
   preferedPG:{ type: String,enum:['Boys PG','Girls PG','Co-ed PG'], default:'Co-ed PG'},
   budget: { type: Number },
-  phone: { type: String},
+  phone: { type: String, required: true },
   profilePhotoUrl: { type: String },
-  coverPhotoUrl: { type: String }
+  coverPhotoUrl: { type: String },
+  isVerified: { type: Boolean, default: false },
+  isPhoneVerified: { type: Boolean, default: false }
 }, { timestamps: true });
 
 userSchema.pre('save', async function(next) {
